@@ -57,7 +57,6 @@ function renderFooter(){
     return `<a href="#${r}">${nav[key]}</a>`;
   }).join('');
   const social = ['facebook','youtube','instagram'].map(s=>`<a href="#" class="social-ico" aria-label="${s}" onclick="return false">${ICONS[s]||ICONS.compass}</a>`).join('');
-  const credits = PHOTO_CREDITS.map(c=>`${c.title}${c.author?' — '+c.author:''} (${c.license}, ${c.source})`).join(' · ');
   return `<footer><div class="shell footer-grid">
     <div class="footer-col footer-brand">
       <span class="emblem" style="width:34px;height:34px;display:inline-flex">${emblemSvg()}</span>
@@ -87,7 +86,6 @@ function renderFooter(){
     <div class="muted">${t('footer.lang')}: ${t('langName')}</div>
     <div class="langswitch" id="langswitch-footer">${['vi','en','zh'].map(l => `<button data-lang="${l}" class="${CURRENT_LANG===l?'active':''}">${l.toUpperCase()}</button>`).join('')}</div>
   </div>
-  <div class="shell footer-credits">${t('footer.infoCredits')}: ${credits}</div>
   </footer>`;
 }
 
