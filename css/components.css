@@ -1,0 +1,207 @@
+/* Ninh Bình prototype — shared UI components: buttons, cards, hero, nav sections, detail pages. */
+
+/* ---- buttons (one shared component, three variants) ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:13px 22px;border-radius:var(--radius-pill);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-secondary{background:var(--color-surface);color:var(--color-primary-deep);border-color:var(--color-border)}
+.btn-ghost{background:transparent;color:var(--color-primary-deep);border-color:var(--color-primary-deep)}
+
+/* ---- light-touch labels (used sparingly — not for every card) ---- */
+.note{font-size:12px;color:var(--color-muted)}
+.note.illustrative::before{content:"◦ ";color:var(--color-gold)}
+
+/* ---- grid & cards (shared by every listing on the site) ---- */
+.grid{display:grid;gap:var(--space-5)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:959px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:639px){.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:clip;display:flex;flex-direction:column;transition:box-shadow .15s;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.card:hover{box-shadow:var(--shadow-card)}
+.card-art{height:160px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--color-border)}
+.card-art .icon svg{width:44px;height:44px}
+.card-art-photo{height:160px;padding:0;overflow:hidden}
+.card-art-photo img{width:100%;height:100%;object-fit:cover}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:639px){.grid-2{grid-template-columns:1fr}}
+.card-body{padding:var(--space-4) var(--space-5);display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:17px;margin:0}
+.card-foot{padding:0 var(--space-5) var(--space-4);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.card-foot-stack{flex-direction:column;align-items:flex-start;gap:6px}
+.btn-card{padding:8px 14px;font-size:13px;justify-content:center;text-align:center;flex:none;white-space:nowrap;border-radius:var(--radius-pill)}
+.btn-card.btn-equal-width{min-width:130px}
+.btn-compact{padding:13px 16px;font-size:13px;white-space:nowrap;align-self:flex-start}
+.btn.btn-wrap-center{text-align:center;line-height:1.3}
+.muted{color:var(--color-muted);font-size:13px;line-height:1.5}
+.price{font-weight:800;color:var(--color-primary-deep);font-size:14px;display:flex;flex-direction:column;line-height:1.3;gap:0}
+.price-tag{font-size:11px;font-weight:700;color:var(--color-slate)}
+.price-amount{font-weight:800;color:var(--color-primary-deep);white-space:nowrap}
+
+/* ---- hero ---- */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#00756618,transparent),var(--color-bg);padding:var(--space-8) 0 var(--space-6);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-7);align-items:center}
+@media (max-width:859px){.hero-grid{grid-template-columns:1fr}}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:var(--space-5)}
+.hero-emblem{display:flex;justify-content:center}
+.hero-emblem svg{width:min(300px,65vw);height:auto}
+
+/* ---- photo hero (homepage) ---- */
+.hero-photo{background-size:cover!important;background-position:center!important;padding:0;min-height:min(640px,86vh);display:flex;align-items:flex-end}
+.hero-photo-inner{padding:var(--space-9) var(--space-5) var(--space-8);max-width:760px}
+.kicker-onphoto{color:var(--color-gold);font-size:15px;letter-spacing:2px}
+html[lang="en"] .kicker-onphoto{font-size:14px;letter-spacing:1.5px}
+html[lang="zh"] .kicker-onphoto{font-size:16px;letter-spacing:4px}
+.hero-h1{color:#fff;font-family:var(--font-display);font-weight:700;text-transform:none;font-size:clamp(30px,5.6vw,56px);line-height:1.2;letter-spacing:-.005em;max-width:640px}
+.lead-onphoto{color:#EFE9D8;font-size:var(--text-lg)}
+.btn-secondary-onphoto{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:13px 22px;border-radius:var(--radius-pill);text-decoration:none;cursor:pointer;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65)}
+.btn-secondary-onphoto:hover{background:rgba(255,255,255,.12)}
+@media (max-width:639px){.hero-photo{min-height:520px}.hero-photo-inner{padding:var(--space-7) var(--space-4) var(--space-6)}}
+
+/* ---- quick booking ---- */
+.qb-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);text-align:center;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin);display:flex;flex-direction:column;align-items:center;height:100%}
+.qb-card p{flex:1 0 auto}
+.qb-card .btn{margin-top:var(--space-3);align-self:center}
+.qb-art{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-3);color:#fff}
+.qb-art svg{width:26px;height:26px}
+.qb-art-1{background:var(--color-vermilion)}
+.qb-art-2{background:var(--color-slate)}
+.qb-art-3{background:var(--color-primary)}
+.qb-card h3{margin:0 0 6px}
+.qb-card .btn{margin-top:var(--space-4);width:100%;justify-content:center}
+
+/* ---- tinted section band (alternates with plain background for rhythm) ---- */
+.section-tinted{background:#00756609;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
+.section-tinted .shell{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+.shell.pad-16{padding-top:16px;padding-bottom:16px}
+.shell.pad-16.pad-t6{padding-top:6px}
+.section.no-vmargin{margin-top:0;margin-bottom:0}
+
+/* ---- Live pillars ---- */
+.pillar-row{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-4);margin-top:var(--space-5)}
+@media (max-width:959px){.pillar-row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:639px){.pillar-row{grid-template-columns:repeat(2,1fr)}}
+.pillar{background:var(--color-surface);border:1px solid var(--color-border);border-top:3px solid var(--color-river);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin);overflow:clip;transition:border-top-color .15s ease}
+.pillar:hover{border-top-color:var(--color-river-deep)}
+.pillar-icon{width:34px;height:34px;color:var(--color-eco);margin-bottom:8px}
+.pillar-icon svg{width:100%;height:100%}
+.pillar h4{margin:0 0 4px;font-size:15px}
+.pillar-photo{height:84px;margin:calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-3);overflow:hidden}
+.pillar-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---- Work & Invest chip lists ---- */
+.chips-label{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--color-primary-deep);margin-bottom:10px}
+.chip-list{display:flex;flex-direction:column;gap:10px}
+.work-col{display:flex;flex-direction:column;height:100%;gap:14px}
+.work-col-cta{margin-top:auto;align-self:flex-start}
+.chip-item{display:flex;align-items:center;gap:12px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:10px 14px;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.chip-item .icon{width:28px;height:28px;flex:none;color:var(--color-slate)}
+.chip-item .icon svg{width:100%;height:100%}
+.chip-item .chip-photo{width:44px;height:44px;flex:none;border-radius:var(--radius-sm,8px);overflow:hidden}
+.chip-photo-icon{display:flex;align-items:center;justify-content:center;background:var(--color-bg)}
+.chip-photo-icon .icon{width:22px;height:22px}
+.chip-item .chip-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.chip-item div{display:flex;flex-direction:column;gap:2px}
+.chip-item strong{font-size:14px}
+.chip-item .muted{font-size:12px}
+
+/* ---- Story cards ---- */
+.story-avatar{width:48px;height:48px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.story-card .card-art-photo{height:140px;position:relative}
+.card-art-empty{background:linear-gradient(135deg,var(--color-bg) 25%,var(--color-border) 25%,var(--color-border) 50%,var(--color-bg) 50%,var(--color-bg) 75%,var(--color-border) 75%);background-size:14px 14px}
+.story-card .story-avatar-sm{width:40px;height:40px;font-size:13px;position:absolute;left:var(--space-5);top:120px;border:3px solid var(--color-surface);box-shadow:0 2px 6px rgba(0,0,0,.15);z-index:1}
+.story-card .card-body{padding-top:28px}
+
+/* ---- persona cards : jade (discover) / gold (live) / slate (invest) ---- */
+.persona-card{padding:var(--space-5);border-radius:var(--radius-lg);cursor:pointer;transition:transform .15s,box-shadow .15s;text-decoration:none;color:inherit;display:block;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.persona-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+.persona-1{background:#0075661a;border:1px solid #00756640}
+.persona-2{background:#FFC53D26;border:1px solid #FFC53D55}
+.persona-3{background:#4F6D7A1f;border:1px solid #4F6D7A45}
+.persona-card .icon{width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;margin-bottom:10px;padding:8px;color:#fff}
+.persona-1 .icon{background:var(--color-primary)}
+.persona-2 .icon{background:#B4820B}
+.persona-3 .icon{background:var(--color-slate)}
+
+/* ---- stats (dark section — the one deliberate contrast block per page) ---- */
+.stat-strip{background:var(--color-primary-deep);color:var(--color-bg);border-radius:var(--radius-lg);padding:var(--space-6) var(--space-6);margin-top:var(--space-6);margin-bottom:var(--space-6)}
+.stat-strip h2{color:#fff}
+.stat-strip .kicker{color:var(--color-gold)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5);margin-top:var(--space-4)}
+@media (max-width:759px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-num{font-weight:800;font-size:var(--text-2xl);color:var(--color-gold)}
+.stat-label{font-size:13px;color:#cfe3dc;margin-top:4px}
+.stat-note{margin-top:var(--space-4);font-size:12px;color:#9db8b0}
+
+/* ---- illustrated map ---- */
+.map-wrap{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);position:relative;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.map-svg{width:100%;height:auto;display:block}
+.map-pin{cursor:pointer}
+.map-pin circle{transition:r .12s}
+.map-pin:hover circle{r:9}
+.map-legend{display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-3);font-size:12px;color:var(--color-muted)}
+.map-legend span.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.map-tooltip{position:absolute;background:var(--color-primary-deep);color:#fff;font-size:12px;padding:8px 10px;border-radius:10px;pointer-events:none;max-width:200px;transform:translate(-50%,-115%);display:none;z-index:10}
+
+/* ---- filters ---- */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-4)}
+.filterbar button{border:1px solid var(--color-border);background:var(--color-surface);border-radius:var(--radius-pill);padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;color:var(--color-muted)}
+.filterbar button.active{background:var(--color-primary-deep);color:#fff;border-color:var(--color-primary-deep)}
+
+/* ---- modal (demo-action confirmation) ---- */
+.modal-backdrop{position:fixed;inset:0;background:#0f2e2bcc;display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal{background:var(--color-surface);border-radius:var(--radius-lg);max-width:420px;padding:var(--space-6);box-shadow:0 20px 50px -20px #0f2e2b80}
+
+/* ---- stub ("coming soon") pages ---- */
+.stub-wrap{padding:var(--space-7) 0;text-align:center}
+.stub-icon{width:60px;height:60px;margin:0 auto var(--space-4);color:var(--color-primary)}
+.stub-tag{display:inline-flex;align-items:center;gap:6px;color:var(--color-muted);font-weight:700;font-size:12px;letter-spacing:1px;margin-top:var(--space-3)}
+.stub-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-gold)}
+
+.subregion-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* ---- card link wrapper (title/photo of a listing card, linking to its detail page) ---- */
+.card-link{color:inherit;text-decoration:none;display:block}
+.card-link h3{text-decoration:none}
+
+/* ---- Experience: search + category toolbar (sits above the region filterbar) ---- */
+.exp-toolbar{display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap;margin-bottom:var(--space-3)}
+.exp-toolbar .filterbar{margin-bottom:0}
+.exp-search{flex:1;min-width:220px;padding:11px 16px;border-radius:var(--radius-pill);border:1px solid var(--color-border);background:var(--color-surface);font-family:inherit;font-size:14px;color:var(--color-charcoal)}
+.exp-search:focus{outline:2px solid var(--color-primary);outline-offset:1px}
+
+/* ---- Detail pages (restaurant / stay / attraction) ---- */
+.detail-hero{background-size:cover!important;background-position:center!important;min-height:320px;display:flex;align-items:flex-end;padding:0}
+.detail-hero .shell{padding-top:var(--space-6);padding-bottom:var(--space-7)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 16px 8px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.18);backdrop-filter:blur(2px);transition:background .15s,transform .15s}
+.back-link:hover{background:rgba(255,255,255,.3);text-decoration:none;transform:translateX(-2px)}
+.detail-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:var(--space-7);align-items:start}
+@media (max-width:859px){.detail-grid{grid-template-columns:1fr}}
+.detail-main h3{margin-top:var(--space-6)}
+.detail-side{position:sticky;top:90px}
+@media (max-width:859px){.detail-side{position:static}}
+.info-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);display:flex;flex-direction:column;gap:10px;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.info-row{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid var(--color-border)}
+.info-row:last-child{border-bottom:none}
+.info-label{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--color-muted)}
+.info-value{font-size:14px;color:var(--color-charcoal)}
+.info-value.muted{color:var(--color-muted);font-style:italic}
+.info-value a{color:var(--color-primary);font-weight:600}
+
+/* ---- price / room tables ---- */
+.price-table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:14px}
+.price-table td,.price-table th{padding:10px 8px;border-bottom:1px solid var(--color-border);text-align:left}
+.price-table th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--color-muted);font-weight:800}
+.price-cell{font-weight:800;color:var(--color-primary-deep);white-space:nowrap}
+.room-table td:last-child{text-align:right}
+
+/* ---- ratings & illustrative reviews ---- */
+.rating-block{display:flex;align-items:center;gap:6px;margin:8px 0 18px;font-size:14px}
+.rating-block .star{color:var(--color-border);font-size:16px}
+.rating-block .star.filled{color:var(--color-gold)}
+.reviews-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.review-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.stars-mini{color:var(--color-gold);font-size:13px;letter-spacing:1px}
+

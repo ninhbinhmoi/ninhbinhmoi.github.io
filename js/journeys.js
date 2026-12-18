@@ -1,9 +1,9 @@
 /* ============================================================================
-   DẤU CHÂN DI SẢN — HERITAGE FOOTPRINTS
+   DẤU CHÂN DI SẢN - HERITAGE FOOTPRINTS
    Journey data: 3 packages, digital stamps, reference coordinates.
 
    HERITAGE_GEO: publicly documented reference coordinates (approximate,
-   for orientation — not survey-grade GPS) for each attraction already
+   for orientation - not survey-grade GPS) for each attraction already
    defined in ATTRACTIONS (data.js). Real locations, not fabricated.
    Used only as supporting metadata; on-screen positions still use the
    ATTRACTIONS[].mx/my pins already placed on the stylised province map,
@@ -44,9 +44,9 @@ const JOURNEYS = [
     name: { vi: 'CHẠM MIỀN DI SẢN', en: 'TOUCH THE HERITAGE LAND', zh: '初遇遗产之地' },
     duration: { vi: '1 ngày', en: '1 day', zh: '1天' },
     summary: {
-      vi: 'Hành trình cô đọng trong ngày, chỉ gồm những điểm đến biểu tượng nhất của Ninh Bình — gọn nhẹ, không di chuyển xa.',
-      en: 'A concise single-day journey covering only Ninh Bình\'s most iconic sites — light on travel, heavy on highlights.',
-      zh: '一日精华行程，只涵盖宁平最具代表性的景点——行程紧凑，无需长途跋涉。',
+      vi: 'Hành trình cô đọng trong ngày, chỉ gồm những điểm đến biểu tượng nhất của Ninh Bình - gọn nhẹ, không di chuyển xa.',
+      en: 'A concise single-day journey covering only Ninh Bình\'s most iconic sites - light on travel, heavy on highlights.',
+      zh: '一日精华行程，只涵盖宁平最具代表性的景点--行程紧凑，无需长途跋涉。',
     },
     cover: 'assets/photos/trang-an.jpg',
     days: [
@@ -93,13 +93,13 @@ const JOURNEYS = [
     name: { vi: 'TRỌN VẸN MIỀN DI SẢN', en: 'THE COMPLETE HERITAGE LAND', zh: '完整遗产之旅' },
     duration: { vi: '3 ngày 2 đêm', en: '3 days, 2 nights', zh: '3天2夜' },
     summary: {
-      vi: 'Hành trình đầy đủ nhất, trải khắp ba vùng văn hoá của tỉnh Ninh Bình mới — di sản Hoa Lư, miền đất thiêng Gia Viễn – Tam Chúc, và vùng Thiên Trường – Phủ Dầy của Nam Định cũ.',
-      en: 'The most complete journey, spanning all three cultural sub-regions of the new Ninh Bình — the Hoa Lư heritage cluster, the sacred Gia Viễn – Tam Chúc area, and the Thiên Trường – Phủ Dầy area of former Nam Định.',
-      zh: '最完整的行程，横跨新宁平省三大文化区域——华闾遗产群、嘉远-三祝圣地，以及原南定省的天长-府夜地区。',
+      vi: 'Hành trình đầy đủ nhất, trải khắp ba vùng văn hoá của tỉnh Ninh Bình mới - di sản Hoa Lư, miền đất thiêng Gia Viễn – Tam Chúc, và vùng Thiên Trường – Phủ Dầy của Nam Định cũ.',
+      en: 'The most complete journey, spanning all three cultural sub-regions of the new Ninh Bình - the Hoa Lư heritage cluster, the sacred Gia Viễn – Tam Chúc area, and the Thiên Trường – Phủ Dầy area of former Nam Định.',
+      zh: '最完整的行程，横跨新宁平省三大文化区域--华闾遗产群、嘉远-三祝圣地，以及原南定省的天长-府夜地区。',
     },
     cover: 'assets/photos/hang-mua.jpg',
     days: [
-      { label: { vi:'Ngày 1 — Cụm Hoa Lư', en:'Day 1 — Hoa Lư cluster', zh:'第1天—华闾群' }, items: [
+      { label: { vi:'Ngày 1 - Cụm Hoa Lư', en:'Day 1 - Hoa Lư cluster', zh:'第1天-华闾群' }, items: [
         { type:'note', time:'07:30', text:{ vi:'Khởi hành, di chuyển về khu Tràng An', en:'Depart toward the Tràng An area', zh:'出发前往长安景区' } },
         { type:'attraction', id:'trang-an', time:'08:00', visit:{vi:'~3 giờ (thuyền)',en:'~3 hours (boat)',zh:'约3小时（乘船）'}, travel:null, essential:true },
         { type:'restaurant', id:'thang-long', time:'12:00', visit:{vi:'~1 giờ',en:'~1 hour',zh:'约1小时'}, travel:{vi:'~15 phút',en:'~15 min',zh:'约15分钟'}, essential:true },
@@ -107,7 +107,7 @@ const JOURNEYS = [
         { type:'attraction', id:'hang-mua', time:'16:00', visit:{vi:'~1.5 giờ',en:'~1.5 hours',zh:'约1.5小时'}, travel:{vi:'~10 phút',en:'~10 min',zh:'约10分钟'}, essential:true },
         { type:'stay', id:'emeralda-tamcoc', time:'19:00', visit:null, travel:{vi:'~10 phút',en:'~10 min',zh:'约10分钟'}, essential:true },
       ]},
-      { label: { vi:'Ngày 2 — Gia Viễn & Hà Nam', en:'Day 2 — Gia Viễn & Hà Nam', zh:'第2天—嘉远与河南' }, items: [
+      { label: { vi:'Ngày 2 - Gia Viễn & Hà Nam', en:'Day 2 - Gia Viễn & Hà Nam', zh:'第2天-嘉远与河南' }, items: [
         { type:'attraction', id:'hoa-lu', time:'08:00', visit:{vi:'~1.5 giờ',en:'~1.5 hours',zh:'约1.5小时'}, travel:{vi:'~15 phút',en:'~15 min',zh:'约15分钟'}, essential:true },
         { type:'attraction', id:'bai-dinh', time:'10:30', visit:{vi:'~2 giờ',en:'~2 hours',zh:'约2小时'}, travel:{vi:'~20 phút',en:'~20 min',zh:'约20分钟'}, essential:true },
         { type:'restaurant', id:'hoang-cuisine', time:'13:00', visit:{vi:'~1 giờ',en:'~1 hour',zh:'约1小时'}, travel:{vi:'~10 phút',en:'~10 min',zh:'约10分钟'}, essential:true },
@@ -115,7 +115,7 @@ const JOURNEYS = [
         { type:'attraction', id:'tam-chuc', time:'16:30', visit:{vi:'~2 giờ',en:'~2 hours',zh:'约2小时'}, travel:{vi:'~45 phút sang Hà Nam',en:'~45 min into Hà Nam',zh:'前往河南约45分钟'}, essential:true },
         { type:'stay', id:'muong-thanh-hanam', time:'19:30', visit:null, travel:{vi:'~20 phút',en:'~20 min',zh:'约20分钟'}, essential:true },
       ]},
-      { label: { vi:'Ngày 3 — Nam Định', en:'Day 3 — Nam Định', zh:'第3天—南定' }, items: [
+      { label: { vi:'Ngày 3 - Nam Định', en:'Day 3 - Nam Định', zh:'第3天-南定' }, items: [
         { type:'note', time:'07:30', text:{ vi:'Khởi hành sang Nam Định', en:'Depart toward Nam Định', zh:'出发前往南定' } },
         { type:'attraction', id:'phu-day', time:'09:30', visit:{vi:'~1 giờ',en:'~1 hour',zh:'约1小时'}, travel:{vi:'~1 giờ',en:'~1 hour',zh:'约1小时'}, essential:true },
         { type:'attraction', id:'den-tran', time:'11:30', visit:{vi:'~1 giờ',en:'~1 hour',zh:'约1小时'}, travel:{vi:'~30 phút',en:'~30 min',zh:'约30分钟'}, essential:true },

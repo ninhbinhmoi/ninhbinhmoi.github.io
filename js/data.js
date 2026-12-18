@@ -3,7 +3,7 @@
 // Prices, ratings, job listings and investment leads are ILLUSTRATIVE demo data unless noted otherwise.
 // Map positions (mx,my) are approximate relative coordinates (0-1000 x 0-640) on the illustrated province map, not GPS.
 
-// Colors reference the design-system tokens in css/site.css (--color-primary, --color-vermilion, --color-slate).
+// Colors reference the design-system tokens in css/base.css (--color-primary, --color-vermilion, --color-slate).
 const SUBREGIONS = {
   ninhbinh: { vi: 'Vùng Ninh Bình cũ', en: 'Former Ninh Bình area', zh: '原宁平区域', color: '#007566' },
   namdinh:  { vi: 'Vùng Nam Định cũ', en: 'Former Nam Định area', zh: '原南定区域', color: '#F4623F' },
@@ -12,47 +12,47 @@ const SUBREGIONS = {
 
 const ATTRACTIONS = [
   {
-    id: 'trang-an', sub: 'ninhbinh', icon: 'mountain', mx: 330, my: 300, photo: 'assets/photos/trang-an.jpg',
+    id: 'trang-an', sub: 'ninhbinh', icon: 'mountain', mx: 259, my: 320, photo: 'assets/photos/trang-an.jpg',
     name: { vi: 'Quần thể danh thắng Tràng An', en: 'Tràng An Landscape Complex', zh: '长安风景区' },
     desc: {
       vi: 'Di sản hỗn hợp UNESCO duy nhất của Đông Nam Á: hang xuyên thủy, sông uốn khúc giữa núi đá vôi, đền miếu cổ. Đi thuyền là cách trải nghiệm chính.',
       en: "Southeast Asia's only UNESCO mixed heritage site: water caves, a winding river through limestone karst, and ancient shrines. Best seen by rowing boat.",
       zh: '东南亚唯一的联合国教科文组织世界自然与文化双遗产，乘船穿行溶洞与石灰岩峰林之间。'
     },
-    tags: ['unesco', 'boat', 'nature'], ticket: '250,000 VND / adult (boat tour)', duration: '3 hours', verified: true,
+    tags: ['unesco', 'boat', 'nature'], ticket: '250,000 ₫ / adult (boat tour)', duration: '3 hours', verified: true,
   },
   {
-    id: 'tam-coc', sub: 'ninhbinh', icon: 'wave', mx: 300, my: 345, photo: 'assets/photos/tam-coc.jpg',
+    id: 'tam-coc', sub: 'ninhbinh', icon: 'wave', mx: 280, my: 347, photo: 'assets/photos/tam-coc.jpg',
     name: { vi: 'Tam Cốc – Bích Động', en: 'Tam Cốc – Bích Động', zh: '三谷-碧洞' },
     desc: {
       vi: 'Sông Ngô Đồng uốn lượn giữa ruộng lúa và vách đá, thường được ví là "Hạ Long trên cạn". Mùa lúa chín (tháng 5–6) là đẹp nhất.',
-      en: 'The Ngô Đồng River winds between rice paddies and limestone cliffs — often called "Hạ Long Bay on land." Best in the rice-ripening season (May–June).',
+      en: 'The Ngô Đồng River winds between rice paddies and limestone cliffs - often called "Hạ Long Bay on land." Best in the rice-ripening season (May–June).',
       zh: '吴桐河蜿蜒穿过稻田与石灰岩峭壁之间，被称为"陆上下龙湾"，5-6月稻田金黄时最美。'
     },
-    tags: ['boat', 'nature', 'photo'], ticket: '120,000 VND / adult (boat tour)', duration: '2 hours', verified: true,
+    tags: ['boat', 'nature', 'photo'], ticket: '120,000 ₫ / adult (boat tour)', duration: '2 hours', verified: true,
   },
   {
-    id: 'hang-mua', sub: 'ninhbinh', icon: 'mountain', mx: 285, my: 365, photo: 'assets/photos/hang-mua.jpg',
+    id: 'hang-mua', sub: 'ninhbinh', icon: 'mountain', mx: 292, my: 356, photo: 'assets/photos/hang-mua.jpg',
     name: { vi: 'Hang Múa (đỉnh vọng cảnh)', en: 'Mua Cave viewpoint', zh: '舞洞观景台' },
     desc: {
-      vi: 'Gần 500 bậc đá dẫn lên đỉnh núi, nhìn toàn cảnh Tam Cốc từ trên cao — điểm "check-in" nổi tiếng nhất Ninh Bình.',
-      en: 'Nearly 500 stone steps lead to a mountaintop view over Tam Cốc — Ninh Bình\'s most famous viewpoint and photo spot.',
+      vi: 'Gần 500 bậc đá dẫn lên đỉnh núi, nhìn toàn cảnh Tam Cốc từ trên cao - điểm "check-in" nổi tiếng nhất Ninh Bình.',
+      en: 'Nearly 500 stone steps lead to a mountaintop view over Tam Cốc - Ninh Bình\'s most famous viewpoint and photo spot.',
       zh: '近500级石阶通往山顶，可俯瞰三谷全景，是宁平最著名的打卡点。'
     },
-    tags: ['hike', 'photo'], ticket: '100,000 VND / adult', duration: '1.5 hours', verified: true,
+    tags: ['hike', 'photo'], ticket: '100,000 ₫ / adult', duration: '1.5 hours', verified: true,
   },
   {
-    id: 'bai-dinh', sub: 'ninhbinh', icon: 'temple', mx: 345, my: 260, photo: 'assets/photos/bai-dinh.jpg',
+    id: 'bai-dinh', sub: 'ninhbinh', icon: 'temple', mx: 206, my: 307, photo: 'assets/photos/bai-dinh.jpg',
     name: { vi: 'Chùa Bái Đính', en: 'Bái Đính Pagoda', zh: '拜顶寺' },
     desc: {
       vi: 'Một trong những quần thể chùa lớn nhất Đông Nam Á, điểm hành hương quan trọng kết hợp với khu Tràng An.',
       en: 'One of Southeast Asia\'s largest pagoda complexes, a major pilgrimage site paired with the Tràng An area.',
       zh: '东南亚最大的佛教寺庙建筑群之一，是重要的朝圣地。'
     },
-    tags: ['spiritual', 'pilgrimage'], ticket: 'Free entry · 30,000 VND electric cart', duration: '2–3 hours', verified: true,
+    tags: ['spiritual', 'pilgrimage'], ticket: 'Free entry · 30,000 ₫ electric cart', duration: '2–3 hours', verified: true,
   },
   {
-    id: 'hoa-lu', sub: 'ninhbinh', icon: 'temple', mx: 320, my: 285, photo: 'assets/photos/hoa-lu.jpg',
+    id: 'hoa-lu', sub: 'ninhbinh', icon: 'temple', mx: 280, my: 307, photo: 'assets/photos/hoa-lu.jpg',
     name: { vi: 'Cố đô Hoa Lư', en: 'Hoa Lư Ancient Capital', zh: '华闾古都' },
     desc: {
       vi: 'Kinh đô đầu tiên của nhà nước Đại Cồ Việt (năm 968), nơi vua Đinh Bộ Lĩnh dựng nghiệp giữa vòng núi đá tự nhiên.',
@@ -62,54 +62,54 @@ const ATTRACTIONS = [
     tags: ['history', 'heritage'], ticket: 'Free entry', duration: '1.5 hours', verified: true,
   },
   {
-    id: 'van-long', sub: 'ninhbinh', icon: 'leaf', mx: 265, my: 230, photo: 'assets/photos/van-long.jpg',
+    id: 'van-long', sub: 'ninhbinh', icon: 'leaf', mx: 187, my: 253, photo: 'assets/photos/van-long.jpg',
     name: { vi: 'Khu bảo tồn thiên nhiên Vân Long', en: 'Vân Long Nature Reserve', zh: '云龙自然保护区' },
     desc: {
-      vi: 'Đầm lầy ngập nước lớn nhất đồng bằng Bắc Bộ, nơi trú ngụ của voọc mông trắng quý hiếm — chọn cho ai muốn tránh đông khách.',
-      en: 'The largest wetland reserve in the northern delta, home to the rare Delacour\'s langur — a quieter alternative to the crowded sights.',
+      vi: 'Đầm lầy ngập nước lớn nhất đồng bằng Bắc Bộ, nơi trú ngụ của voọc mông trắng quý hiếm - chọn cho ai muốn tránh đông khách.',
+      en: 'The largest wetland reserve in the northern delta, home to the rare Delacour\'s langur - a quieter alternative to the crowded sights.',
       zh: '北部三角洲最大的湿地保护区，是珍稀白臀叶猴的栖息地，游客较少，适合清静游览。'
     },
-    tags: ['nature', 'wildlife', 'quiet'], ticket: '20,000 VND / adult + boat', duration: '2 hours', verified: true,
+    tags: ['nature', 'wildlife', 'quiet'], ticket: '20,000 ₫ / adult + boat', duration: '2 hours', verified: true,
   },
   {
-    id: 'phu-day', sub: 'namdinh', icon: 'temple', mx: 470, my: 330,
+    id: 'phu-day', sub: 'namdinh', icon: 'temple', mx: 523, my: 278, photo: 'assets/photos/phu-day.jpg',
     name: { vi: 'Quần thể di tích Phủ Dầy', en: 'Phủ Dầy Relic Complex', zh: '普娃遗迹群' },
     desc: {
-      vi: 'Trung tâm thờ Mẫu Liễu Hạnh — một trong những trung tâm tín ngưỡng thờ Mẫu quan trọng nhất Việt Nam, với lễ hội lớn vào tháng 3 âm lịch.',
-      en: "The heart of Mother Goddess (Đạo Mẫu) worship in Vietnam, centered on Liễu Hạnh — with a major festival in the 3rd lunar month.",
+      vi: 'Trung tâm thờ Mẫu Liễu Hạnh - một trong những trung tâm tín ngưỡng thờ Mẫu quan trọng nhất Việt Nam, với lễ hội lớn vào tháng 3 âm lịch.',
+      en: "The heart of Mother Goddess (Đạo Mẫu) worship in Vietnam, centered on Liễu Hạnh - with a major festival in the 3rd lunar month.",
       zh: '越南最重要的母道信仰中心之一，供奉柳杏圣母，农历三月有盛大庙会。'
     },
     tags: ['spiritual', 'festival'], ticket: 'Free entry', duration: '2 hours', verified: true,
   },
   {
-    id: 'den-tran', sub: 'namdinh', icon: 'temple', mx: 500, my: 310, photo: 'assets/photos/den-tran.jpg',
+    id: 'den-tran', sub: 'namdinh', icon: 'temple', mx: 558, my: 173, photo: 'assets/photos/den-tran.jpg',
     name: { vi: 'Đền Trần & Tháp Phổ Minh', en: 'Trần Temple & Phổ Minh Tower', zh: '陈朝祠与普明塔' },
     desc: {
       vi: 'Nơi thờ 14 vị vua nhà Trần, quê hương của một triều đại ba lần đánh thắng quân Nguyên Mông. Lễ khai ấn đầu năm thu hút hàng vạn người.',
       en: 'Honors the 14 kings of the Trần Dynasty, which repelled the Mongol invasions three times. Its early-year seal-opening ceremony draws huge crowds.',
       zh: '供奉陈朝十四位皇帝，纪念三次击退蒙古入侵的王朝，新年开印仪式吸引大量人群。'
     },
-    tags: ['history', 'festival'], ticket: '20,000 VND / adult', duration: '1.5 hours', verified: true,
+    tags: ['history', 'festival'], ticket: '20,000 ₫ / adult', duration: '1.5 hours', verified: true,
   },
   {
-    id: 'thinh-long', sub: 'namdinh', icon: 'wave', mx: 560, my: 400, photo: 'assets/photos/thinh-long.jpg',
+    id: 'thinh-long', sub: 'namdinh', icon: 'wave', mx: 613, my: 413, photo: 'assets/photos/thinh-long.jpg',
     name: { vi: 'Biển Thịnh Long', en: 'Thịnh Long Beach', zh: '盛隆海滩' },
     desc: {
-      vi: 'Bãi biển mới nổi ở Hải Hậu với 3km cát mịn và rừng phi lao — lựa chọn nghỉ dưỡng ven biển cho cả gia đình.',
-      en: '3km of soft sand and casuarina forest in Hải Hậu — an up-and-coming family beach getaway.',
+      vi: 'Bãi biển mới nổi ở Hải Hậu với 3km cát mịn và rừng phi lao - lựa chọn nghỉ dưỡng ven biển cho cả gia đình.',
+      en: '3km of soft sand and casuarina forest in Hải Hậu - an up-and-coming family beach getaway.',
       zh: '海后县新兴海滩，3公里细沙与木麻黄林，适合家庭海滨度假。'
     },
     tags: ['beach', 'family'], ticket: 'Free entry', duration: 'Half day', verified: true,
   },
   {
-    id: 'tam-chuc', sub: 'hanam', icon: 'temple', mx: 230, my: 150, photo: 'assets/photos/tam-chuc.jpg',
+    id: 'tam-chuc', sub: 'hanam', icon: 'temple', mx: 224, my: 93, photo: 'assets/photos/tam-chuc.jpg',
     name: { vi: 'Chùa Tam Chúc', en: 'Tam Chúc Pagoda', zh: '三竹寺' },
     desc: {
       vi: 'Một trong những quần thể chùa lớn nhất thế giới, từng là nơi tổ chức Đại lễ Vesak Liên Hợp Quốc 2019. Có thuyền và xe điện tham quan hồ và núi.',
       en: "One of the world's largest pagoda complexes, host of UN Vesak Day 2019. Boats and electric cars tour the lake and surrounding mountains.",
       zh: '世界最大的佛教寺庙建筑群之一，曾举办2019年联合国卫塞节庆典，可乘船或电瓶车游览湖泊与群山。'
     },
-    tags: ['spiritual', 'boat'], ticket: '300,000 VND / adult (full package)', duration: 'Half day', verified: true,
+    tags: ['spiritual', 'boat'], ticket: '300,000 ₫ / adult (full package)', duration: 'Half day', verified: true,
   },
 ];
 
@@ -129,34 +129,34 @@ const RESTAURANTS = [
   { id: 'thuy-ta', sub: 'namdinh', name: 'Thủy Tạ Restaurant', area: { vi: 'Hồ Vị Xuyên, TP. Nam Định', en: 'Vị Xuyên Lake, Nam Định city', zh: '位川湖，南定市' }, photo: 'assets/photos/food-thuy-ta.jpg',
     specialty: { vi: 'Hải sản, món Bắc Bộ truyền thống', en: 'Seafood, traditional northern dishes', zh: '海鲜，传统北部菜' }, priceLevel: 2, illustrative: true },
   { id: 'pho-van-cu', sub: 'namdinh', name: 'Phở làng Vân Cù', area: { vi: 'Làng Vân Cù, Nam Trực', en: 'Vân Cù village, Nam Trực', zh: '云规村，南直' }, photo: 'assets/photos/food-pho-van-cu.jpg',
-    specialty: { vi: 'Phở bò — quê hương của món phở', en: 'Beef phở — the village widely credited as phở\'s birthplace', zh: '牛肉河粉——被认为是河粉的发源地' }, priceLevel: 1, illustrative: true },
+    specialty: { vi: 'Phở bò - quê hương của món phở', en: 'Beef phở - the village widely credited as phở\'s birthplace', zh: '牛肉河粉--被认为是河粉的发源地' }, priceLevel: 1, illustrative: true },
   { id: 'nam-thai', sub: 'namdinh', name: 'Nam Thái Restaurant', area: { vi: 'Phố Thái Bình, TP. Nam Định', en: 'Thái Bình St., Nam Định city', zh: '太平街，南定市' }, photo: 'assets/photos/food-nam-thai.jpg',
     specialty: { vi: 'Cỗ Bắc Bộ, món gia đình', en: 'Northern-style set banquets, family dishes', zh: '北部宴席菜' }, priceLevel: 2, illustrative: true },
   { id: 'banh-cuon-phu-ly', sub: 'hanam', name: 'Bánh Cuốn Phủ Lý (quán vỉa hè khu chợ)', area: { vi: 'TP. Phủ Lý', en: 'Phủ Lý city', zh: '普里市' }, photo: 'assets/photos/food-banh-cuon-phu-ly.jpg',
-    specialty: { vi: 'Bánh cuốn chả nướng — đặc sản Hà Nam', en: 'Steamed rice-roll with grilled pork patties — a Hà Nam specialty', zh: '烤肉肠粉——河南特色小吃' }, priceLevel: 1, illustrative: true },
+    specialty: { vi: 'Bánh cuốn chả nướng - đặc sản Hà Nam', en: 'Steamed rice-roll with grilled pork patties - a Hà Nam specialty', zh: '烤肉肠粉--河南特色小吃' }, priceLevel: 1, illustrative: true },
 ];
 
 const STAYS = [
   { id: 'emeralda-tamcoc', sub: 'ninhbinh', name: 'Emeralda Resort Tam Cốc', type: 'resort', stars: 4.5, area: { vi: 'Hoa Lư', en: 'Hoa Lư', zh: '华闾' }, photo: 'assets/photos/stay-emeralda-tamcoc.jpg',
-    priceFrom: '~2,100,000 VND', illustrative: true },
+    priceFrom: '~2,100,000 ₫', illustrative: true },
   { id: 'emeralda-ninhbinh', sub: 'ninhbinh', name: 'Emeralda Resort Ninh Bình', type: 'resort', stars: 4, area: { vi: 'Gia Viễn, cạnh Vân Long', en: 'Gia Viễn, beside Vân Long reserve', zh: '嘉远，云龙保护区旁' }, photo: 'assets/photos/stay-emeralda-ninhbinh.jpg',
-    priceFrom: '~1,800,000 VND', illustrative: true },
+    priceFrom: '~1,800,000 ₫', illustrative: true },
   { id: 'tam-coc-garden', sub: 'ninhbinh', name: 'Tam Coc Garden', type: 'boutique', stars: 4, area: { vi: 'Tam Cốc', en: 'Tam Cốc', zh: '三谷' }, photo: 'assets/photos/stay-tam-coc-garden.jpg',
-    priceFrom: '~1,400,000 VND', illustrative: true },
+    priceFrom: '~1,400,000 ₫', illustrative: true },
   { id: 'hidden-charm', sub: 'ninhbinh', name: 'Ninh Binh Hidden Charm Hotel & Resort', type: 'hotel', stars: 4, area: { vi: 'TP. Ninh Bình', en: 'Ninh Bình city', zh: '宁平市' }, photo: 'assets/photos/stay-hidden-charm.jpg',
-    priceFrom: '~1,100,000 VND', illustrative: true },
+    priceFrom: '~1,100,000 ₫', illustrative: true },
   { id: 'tam-coc-serenity', sub: 'ninhbinh', name: 'Tam Coc Serenity Hotel & Bungalow', type: 'bungalow', stars: 3.5, area: { vi: 'Hoa Lư', en: 'Hoa Lư', zh: '华闾' }, photo: 'assets/photos/stay-tam-coc-serenity.jpg',
-    priceFrom: '~750,000 VND', illustrative: true },
+    priceFrom: '~750,000 ₫', illustrative: true },
   { id: 'trang-an-garden', sub: 'ninhbinh', name: 'Trang An Garden Resort', type: 'resort', stars: 3.5, area: { vi: 'Ninh Hải, Hoa Lư', en: 'Ninh Hải, Hoa Lư', zh: '宁海，华闾' }, photo: 'assets/photos/stay-trang-an-garden.jpg',
-    priceFrom: '~900,000 VND', illustrative: true },
+    priceFrom: '~900,000 ₫', illustrative: true },
   { id: 'friendly-homestay', sub: 'ninhbinh', name: 'Friendly Homestay Tam Cốc', type: 'homestay', stars: 4, area: { vi: 'Tam Cốc', en: 'Tam Cốc', zh: '三谷' }, photo: 'assets/photos/stay-friendly-homestay.jpg',
-    priceFrom: '~350,000 VND', illustrative: true },
+    priceFrom: '~350,000 ₫', illustrative: true },
   { id: 'nam-cuong', sub: 'namdinh', name: 'Nam Cường Nam Định Hotel', type: 'hotel', stars: 4, area: { vi: 'TP. Nam Định', en: 'Nam Định city', zh: '南定市' }, photo: 'assets/photos/stay-nam-cuong.jpg',
-    priceFrom: '~900,000 VND', illustrative: true },
+    priceFrom: '~900,000 ₫', illustrative: true },
   { id: 'tru-hilton-namdinh', sub: 'namdinh', name: 'Tru by Hilton Nam Định City Centre', type: 'hotel', stars: 4, area: { vi: 'Trung tâm TP. Nam Định', en: 'Nam Định city centre', zh: '南定市中心' }, photo: 'assets/photos/stay-tru-hilton-namdinh.jpg',
-    priceFrom: '~1,200,000 VND', illustrative: true },
+    priceFrom: '~1,200,000 ₫', illustrative: true },
   { id: 'muong-thanh-hanam', sub: 'hanam', name: 'Mường Thanh Luxury Hà Nam Hotel', type: 'hotel', stars: 4.5, area: { vi: 'TP. Phủ Lý', en: 'Phủ Lý city', zh: '普里市' }, photo: 'assets/photos/stay-muong-thanh-hanam.jpg',
-    priceFrom: '~1,300,000 VND', illustrative: true },
+    priceFrom: '~1,300,000 ₫', illustrative: true },
 ];
 
 const PROVINCE_STATS = {
@@ -165,8 +165,8 @@ const PROVINCE_STATS = {
   population: 4412264,
   wards: 129, communes: 97,
   adminCenter: { vi: 'TP. Hoa Lư (trung tâm tỉnh)', en: 'Hoa Lư city (provincial centre)', zh: '华闾市（省行政中心）' },
-  investmentH1_2025_VND: '57.65 nghìn tỷ',
-  investmentH1_2025_USD: '~2.2 tỷ USD',
+  investmentH1_2025_VND: { vi: '57.65 nghìn tỷ ₫', en: '₫57.65 trillion', zh: '57.65万亿越南盾' },
+  investmentH1_2025_USD: { vi: '~2,2 tỷ USD', en: '~US$2.2 billion', zh: '约22亿美元' },
   unesco: 'Tràng An',
   source: 'Resolution 202/2025/QH15; public reporting, 2025',
 };
@@ -176,34 +176,34 @@ const ENTERTAINMENT = [
   { id: 'boat-rowing', sub: 'ninhbinh', icon: 'wave', photo: 'assets/photos/ent-boat-rowing.jpg',
     name: { vi: 'Chèo thuyền tay Tam Cốc – Trường Yên', en: 'Hand-rowed boat trip, Tam Cốc – Trường Yên', zh: '三谷–长安手划船体验' },
     desc: { vi: 'Người chèo đò địa phương đưa khách len lỏi qua 3 hang đá, nhiều đoạn chèo bằng chân.', en: 'Local rowers (often using their feet) guide visitors through three limestone caves along the river.', zh: '当地船夫用脚划桨，带游客穿过三个石灰岩溶洞。' },
-    priceFrom: '~150,000 VND/khách', illustrative: true },
+    priceFrom: { vi: '~150,000 ₫/khách', en: '~₫150,000/guest', zh: '约15万越南盾/位' }, illustrative: true },
   { id: 'countryside-cycling', sub: 'ninhbinh', icon: 'leaf', photo: 'assets/photos/ent-countryside-cycling.jpg',
     name: { vi: 'Đạp xe làng quê Ninh Bình', en: 'Countryside cycling tour', zh: '宁平乡村骑行' },
-    desc: { vi: 'Đạp xe qua ruộng lúa, làng nghề và chân núi đá vôi — nửa ngày hoặc cả ngày.', en: 'Cycle past rice paddies, craft villages and limestone foothills — half-day or full-day routes.', zh: '骑行穿过稻田、手工艺村和喀斯特山脚，半日或全日路线。' },
-    priceFrom: '~300,000 VND/khách', illustrative: true },
+    desc: { vi: 'Đạp xe qua ruộng lúa, làng nghề và chân núi đá vôi - nửa ngày hoặc cả ngày.', en: 'Cycle past rice paddies, craft villages and limestone foothills - half-day or full-day routes.', zh: '骑行穿过稻田、手工艺村和喀斯特山脚，半日或全日路线。' },
+    priceFrom: { vi: '~300,000 ₫/khách', en: '~₫300,000/guest', zh: '约30万越南盾/位' }, illustrative: true },
   { id: 'cooking-class', sub: 'ninhbinh', icon: 'fork',
     name: { vi: 'Lớp học nấu ăn đặc sản Ninh Bình', en: 'Ninh Bình specialty cooking class', zh: '宁平特色烹饪课' },
     desc: { vi: 'Học nấu dê núi, cơm cháy cùng người dân địa phương, kết thúc bằng bữa ăn chung.', en: 'Learn to cook mountain goat and crispy rice with a local host, finished with a shared meal.', zh: '跟当地人学做山羊肉和锅巴饭，课程结束后共进餐食。' },
-    priceFrom: '~450,000 VND/khách', illustrative: true },
+    priceFrom: { vi: '~450,000 ₫/khách', en: '~₫450,000/guest', zh: '约45万越南盾/位' }, illustrative: true },
   { id: 'xam-singing', sub: 'namdinh', icon: 'temple',
     name: { vi: 'Đêm nhạc Hát Xẩm & Chèo', en: 'Xẩm & Chèo folk-music evening', zh: '哈欣与嘲剧民乐之夜' },
     desc: { vi: 'Nghệ thuật hát rong Xẩm (gắn với vùng Nam Định) và hát Chèo truyền thống, biểu diễn định kỳ cho du khách.', en: 'Xẩm street-singing (rooted in the Nam Định area) and traditional Chèo opera, performed regularly for visitors.', zh: '源自南定地区的哈欣说唱与传统嘲剧，定期为游客演出。' },
-    priceFrom: '~200,000 VND/khách', illustrative: true },
+    priceFrom: { vi: '~200,000 ₫/khách', en: '~₫200,000/guest', zh: '约20万越南盾/位' }, illustrative: true },
 ];
 
 // Stories of Ninh Bình — composite, illustrative personas written for this academic prototype.
 // They are NOT real named individuals; they represent common, researched life patterns in the merged province.
 const STORIES = [
   { id: 'story-homestay', avatarColor: 'var(--color-primary)', photo: 'assets/photos/story-homestay.jpg',
-    name: { vi: 'Chị Hạnh — chủ homestay trẻ ở Tam Cốc', en: 'Hạnh — young homestay owner in Tam Cốc', zh: '阿幸——三谷青年民宿主理人' },
+    name: { vi: 'Chị Hạnh - chủ homestay trẻ ở Tam Cốc', en: 'Hạnh - young homestay owner in Tam Cốc', zh: '阿幸--三谷青年民宿主理人' },
     role: { vi: 'Khởi nghiệp du lịch cộng đồng', en: 'Community-tourism entrepreneur', zh: '社区旅游创业者' },
     excerpt: { vi: 'Nghỉ việc văn phòng ở Hà Nội để về quê mở homestay, chị Hạnh giờ đón khách quốc tế ngay trong sân nhà mình.', en: 'She left an office job in Hà Nội to open a homestay on her family\'s land, and now hosts international guests in her own courtyard.', zh: '她辞去河内的办公室工作，回乡在自家庭院开办民宿，如今接待着来自世界各地的客人。' } },
   { id: 'story-xam', avatarColor: 'var(--color-vermilion)',
-    name: { vi: 'Bác Tốn — nghệ nhân hát Xẩm', en: 'Tốn — a Xẩm folk-singing artisan', zh: '顿师傅——哈欣说唱艺人' },
+    name: { vi: 'Bác Tốn - nghệ nhân hát Xẩm', en: 'Tốn - a Xẩm folk-singing artisan', zh: '顿师傅--哈欣说唱艺人' },
     role: { vi: 'Giữ gìn văn hoá truyền thống', en: 'Keeper of traditional culture', zh: '传统文化传承者' },
     excerpt: { vi: 'Hơn 40 năm gắn bó với tiếng đàn nhị, bác truyền nghề hát Xẩm cho lớp trẻ trong các buổi biểu diễn cuối tuần.', en: 'After 40 years with the two-stringed đàn nhị, he now passes the Xẩm tradition to younger performers at weekend shows.', zh: '与二胡相伴四十余年，他如今在周末演出中将哈欣技艺传授给年轻一代。' } },
   { id: 'story-engineer', avatarColor: 'var(--color-slate)', photo: 'assets/photos/story-engineer.jpg',
-    name: { vi: 'Minh — kỹ sư trở về quê làm việc', en: 'Minh — an engineer who moved back home', zh: '明——返乡工作的工程师' },
+    name: { vi: 'Minh - kỹ sư trở về quê làm việc', en: 'Minh - an engineer who moved back home', zh: '明--返乡工作的工程师' },
     role: { vi: 'Nhân lực trẻ tại khu công nghiệp', en: 'Young talent at an industrial park', zh: '工业园区青年人才' },
     excerpt: { vi: 'Sau 5 năm làm việc ở TP.HCM, Minh chuyển về KCN Đồng Văn để gần gia đình mà vẫn giữ mức lương tốt.', en: 'After five years in Hồ Chí Minh City, Minh moved to the Đồng Văn industrial park to stay close to family without a pay cut.', zh: '在胡志明市工作五年后，明搬回同文工业园，既能陪伴家人，薪资也未受影响。' } },
 ];
@@ -213,7 +213,7 @@ const LIVE_PILLARS = [
   { id: 'education', icon: 'home', photo: 'assets/photos/live-education.jpg',
     title: { vi: 'Giáo dục', en: 'Education', zh: '教育' },
     text: { vi: 'Hệ thống trường công từ mầm non đến THPT tại cả ba khu vực, cùng các trường đại học tại Nam Định và Phủ Lý.', en: 'Public schools from kindergarten to high school across all three areas, plus universities in Nam Định and Phủ Lý.', zh: '三个区域均设有从幼儿园到高中的公立学校体系，南定与普里设有大学。' } },
-  { id: 'healthcare', icon: 'leaf',
+  { id: 'healthcare', icon: 'leaf', photo: 'assets/photos/live-health.jpg',
     title: { vi: 'Y tế', en: 'Healthcare', zh: '医疗' },
     text: { vi: 'Bệnh viện đa khoa tỉnh và các bệnh viện khu vực tại Ninh Bình, Nam Định, Hà Nam, kết nối chuyển tuyến với Hà Nội.', en: 'Provincial and regional general hospitals across Ninh Bình, Nam Định and Hà Nam, with referral links to Hà Nội.', zh: '宁平、南定、河南均设有省级与区域综合医院，并与河内建立转诊联系。' } },
   { id: 'housing', icon: 'bed', photo: 'assets/photos/live-housing.jpg',
@@ -255,6 +255,7 @@ const JOBS = [
 // attraction/restaurant/stay was not available — see the "illustrative" note shown
 // next to any entry built on estimated/demo data.
 const PHOTO_CREDITS = [
+  { file: 'live-health.jpg', title: 'Vinmec-IMG 0074-08032012 (Vinmec International Hospital, Hanoi - illustrative)', author: 'Newone', license: 'CC BY-SA 3.0', source: 'Wikimedia Commons' },
   { file: 'trang-an.jpg', title: 'Vietnam, Ninh Binh, Limestone mountains, panoramic view from above', license: 'CC BY 4.0', source: 'Wikimedia Commons' },
   { file: 'tam-coc.jpg', title: 'Vietnam, Ninh Binh, Limestone peaks', author: 'Vyacheslav Argenberg', license: 'CC BY 4.0', source: 'Wikimedia Commons' },
   { file: 'hang-mua.jpg', title: 'View of Ninh Binh atop limestone rocks near Mua Cave', author: 'ElonggnolE', license: 'CC BY-SA 4.0', source: 'Wikimedia Commons' },
@@ -298,11 +299,11 @@ const PHOTO_CREDITS = [
 ];
 
 /* =========================================================================
-   DETAIL-PAGE CONTENT — Food & Restaurants / Accommodation / Attractions
+   DETAIL-PAGE CONTENT - Food & Restaurants / Accommodation / Attractions
    ---------------------------------------------------------------------
    Research policy (per project brief):
    - phone / email / website / social are REAL and verified where present.
-     Never invented — a null value means "not publicly available" and the
+     Never invented - a null value means "not publicly available" and the
      UI must say so rather than leaving the field blank or guessing.
    - Menu items, room prices, ticket add-ons, ratings, review counts and
      guest-review text are ESTIMATED/ILLUSTRATIVE demo data (the UI tags
@@ -316,7 +317,7 @@ function mapLink(q){ return 'https://www.google.com/maps/search/?api=1&query=' +
 
 /* ---------------------------------------------------------------------
    Straight-line distance helper (Haversine, km). Used only for rough
-   route/fare ESTIMATES from real reference coordinates — never presented
+   route/fare ESTIMATES from real reference coordinates - never presented
    as a live routing result. A x1.3 road-distance correction factor is
    applied where this is used, and always labeled as an estimate.
    ------------------------------------------------------------------- */
@@ -329,11 +330,11 @@ function haversineKm(lat1, lng1, lat2, lng2){
 }
 
 /* ---------------------------------------------------------------------
-   TRANSPORTATION — real providers operating in Vietnam (Be, Grab, Xanh SM),
+   TRANSPORTATION - real providers operating in Vietnam (Be, Grab, Xanh SM),
    with REAL official website/hotline (verified via public app-store
    listings and company sources, checked Dec 2025). Per-km fare figures
    are ESTIMATED REFERENCE ranges built from widely reported public price
-   ranges for the Vietnamese ride-hailing market — NOT live quotes from
+   ranges for the Vietnamese ride-hailing market - NOT live quotes from
    any provider's API (no such API/affiliate feed is connected here).
    ------------------------------------------------------------------- */
 const TRANSPORT_PROVIDERS = [
@@ -386,7 +387,7 @@ function suggestVehicleCategory(distanceKm){
 }
 
 /* ---------------------------------------------------------------------
-   Attraction category, derived from the existing `tags` field — used by
+   Attraction category, derived from the existing `tags` field - used by
    the flexible Heritage Footprints "alternative destinations" picker.
    Real tags already present on each ATTRACTIONS entry; nothing invented.
    ------------------------------------------------------------------- */
@@ -428,11 +429,11 @@ const FAC = {
 // ----- Food & Restaurants: menus, hours, verified contact where available, illustrative ratings/reviews -----
 const RESTAURANT_DETAILS = {
   'thang-long': {
-    address: 'Thôn Chi Phong, Xã Trường Yên, Huyện Hoa Lư, Tỉnh Ninh Bình',
+    address: 'Thôn Chi Phong, Xã Trường Yên, Huyện Hoa Lư, Tỉnh Ninh Bình', addressZh: '宁平省华闾县长安乡芝峰村',
     intro: { vi: 'Nhà hàng dê núi lâu năm ngay cửa ngõ khu du lịch Tràng An, quen thuộc với các đoàn khách tham quan.', en: 'A long-running mountain-goat specialty restaurant at the gateway to the Tràng An tourist area, popular with tour groups.', zh: '位于长安旅游区入口的老牌山羊肉餐厅，深受旅行团欢迎。' },
     hours: { vi: '07:00 – 22:30 (hằng ngày)', en: '7:00 AM – 10:30 PM (daily)', zh: '07:00–22:30（每日）' },
     contact: { phone: '0975 155 458', email: 'thanglongnk@gmail.com', website: null, facebook: null },
-    priceRangeNote: { vi: 'Khoảng giá món ăn: 110.000 – 400.000 VNĐ', en: 'Menu price range: 110,000–400,000 VND', zh: '菜品价格区间：110,000–400,000越南盾' },
+    priceRangeNote: { vi: 'Khoảng giá món ăn: 110.000 – 400.000 ₫', en: 'Menu price range: 110,000–400,000 ₫', zh: '菜品价格区间：110,000–400,000越南盾' },
     rating: 4.5, reviewCount: 186,
     menu: [
       { name: { vi: 'Dê nướng riềng mẻ', en: 'Grilled goat with galangal & fermented rice', zh: '山姜发酵烤山羊' }, price: 220000 },
@@ -462,7 +463,7 @@ const RESTAURANT_DETAILS = {
     ],
   },
   'cua-ba': {
-    intro: { vi: 'Nằm ngay trong khu du lịch Tràng An, tiện dừng chân sau chuyến đi thuyền.', en: 'Located right inside the Tràng An tourist area — a convenient stop after a boat tour.', zh: '位于长安旅游区内，乘船游览后方便用餐。' },
+    intro: { vi: 'Nằm ngay trong khu du lịch Tràng An, tiện dừng chân sau chuyến đi thuyền.', en: 'Located right inside the Tràng An tourist area - a convenient stop after a boat tour.', zh: '位于长安旅游区内，乘船游览后方便用餐。' },
     hours: { vi: '08:00 – 20:00 (hằng ngày)', en: '8:00 AM – 8:00 PM (daily)', zh: '08:00–20:00（每日）' },
     contact: { phone: null, email: null, website: null, facebook: null },
     priceRangeNote: { vi: 'Giá ước tính theo món', en: 'Estimated price per dish', zh: '每道菜估计价格' },
@@ -518,7 +519,7 @@ const RESTAURANT_DETAILS = {
       { name: { vi: 'Trứng vịt lộn', en: 'Balut (fertilized duck egg)', zh: '鸭仔蛋' }, price: 15000 },
     ],
     reviews: [
-      { author: 'Nga', stars: 5, text: { vi: 'Bún lươn chuẩn vị tuổi thơ, nước dùng ngọt thanh.', en: 'Classic, nostalgic flavour — the broth is clean and naturally sweet.', zh: '味道怀旧地道，汤头清甜。' } },
+      { author: 'Nga', stars: 5, text: { vi: 'Bún lươn chuẩn vị tuổi thơ, nước dùng ngọt thanh.', en: 'Classic, nostalgic flavour - the broth is clean and naturally sweet.', zh: '味道怀旧地道，汤头清甜。' } },
     ],
   },
   'thuy-ta': {
@@ -537,7 +538,7 @@ const RESTAURANT_DETAILS = {
     ],
   },
   'pho-van-cu': {
-    intro: { vi: 'Quán phở trong làng Vân Cù — một trong những nơi được xem là cái nôi của món phở.', en: 'A phở stall in Vân Cù village — widely regarded as one of the birthplaces of the dish.', zh: '位于云规村的河粉小店——被视为河粉的发源地之一。' },
+    intro: { vi: 'Quán phở trong làng Vân Cù - một trong những nơi được xem là cái nôi của món phở.', en: 'A phở stall in Vân Cù village - widely regarded as one of the birthplaces of the dish.', zh: '位于云规村的河粉小店--被视为河粉的发源地之一。' },
     hours: { vi: '06:00 – 13:00 (hằng ngày, chỉ buổi sáng–trưa)', en: '6:00 AM – 1:00 PM (mornings into midday, daily)', zh: '06:00–13:00（早晨至中午，每日）' },
     contact: { phone: null, email: null, website: null, facebook: null },
     priceRangeNote: { vi: 'Giá ước tính theo tô', en: 'Estimated price per bowl', zh: '每碗估计价格' },
@@ -567,7 +568,7 @@ const RESTAURANT_DETAILS = {
     ],
   },
   'banh-cuon-phu-ly': {
-    intro: { vi: 'Quán vỉa hè khu chợ chuyên bánh cuốn chả nướng — đặc sản Hà Nam.', en: 'A street-side stall at the market specializing in steamed rice-roll with grilled pork patties — a Hà Nam specialty.', zh: '市场边的路边摊，专营烤肉肠粉——河南特色小吃。' },
+    intro: { vi: 'Quán vỉa hè khu chợ chuyên bánh cuốn chả nướng - đặc sản Hà Nam.', en: 'A street-side stall at the market specializing in steamed rice-roll with grilled pork patties - a Hà Nam specialty.', zh: '市场边的路边摊，专营烤肉肠粉--河南特色小吃。' },
     hours: { vi: '06:00 – 10:30 (hằng ngày, chỉ buổi sáng)', en: '6:00 AM – 10:30 AM (mornings only, daily)', zh: '06:00–10:30（仅早晨，每日）' },
     contact: { phone: null, email: null, website: null, facebook: null },
     priceRangeNote: { vi: 'Giá ước tính theo suất', en: 'Estimated price per serving', zh: '每份估计价格' },
@@ -585,7 +586,7 @@ const RESTAURANT_DETAILS = {
 // ----- Accommodation: room types + pricing, policies, verified contact where available -----
 const STAY_DETAILS = {
   'emeralda-tamcoc': {
-    address: 'Trang An Scenic Landscape Complex, Van Lam Hamlet, Ninh Hai Commune, Hoa Lư District, Ninh Bình',
+    address: 'Trang An Scenic Landscape Complex, Van Lam Hamlet, Ninh Hai Commune, Hoa Lư District, Ninh Bình', addressZh: '宁平省华闾县宁海乡文林村长安风景区',
     intro: { vi: 'Resort 4–5 sao phong cách Đông Dương, nằm sát Quần thể danh thắng Tràng An và bến thuyền Tam Cốc.', en: 'A 4–5 star Indochine-style resort right beside the Tràng An Landscape Complex and the Tam Cốc pier.', zh: '印度支那风情的4-5星度假村，紧邻长安风景区与三谷码头。' },
     contact: { phone: '+84 (0)9888 71868', email: 'rsvn@emeraldatamcoc.com', website: 'https://www.emeraldatamcoc.com', facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -600,7 +601,7 @@ const STAY_DETAILS = {
     ],
   },
   'emeralda-ninhbinh': {
-    address: 'Van Long Nature Reserve, Gia Văn Commune, Gia Viễn District, Ninh Bình',
+    address: 'Van Long Nature Reserve, Gia Văn Commune, Gia Viễn District, Ninh Bình', addressZh: '宁平省嘉远县嘉云乡云龙自然保护区',
     intro: { vi: 'Resort phong cách làng cổ bên cạnh Khu bảo tồn thiên nhiên Vân Long, nhiều villa giữa vườn cây.', en: 'A traditional-village-style resort beside the Vân Long Nature Reserve, with villa-style rooms set in gardens.', zh: '位于云龙自然保护区旁的古村风格度假村，别墅式客房环绕花园。' },
     contact: { phone: '+84 229 365 8333', email: 'rsvn.nb@emeraldaresort.com', website: 'https://www.emeraldaresort.com', facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -614,7 +615,7 @@ const STAY_DETAILS = {
     ],
   },
   'tam-coc-garden': {
-    address: 'Hải Nham Hamlet, Ninh Hải Commune, Hoa Lư District, Ninh Bình',
+    address: 'Hải Nham Hamlet, Ninh Hải Commune, Hoa Lư District, Ninh Bình', addressZh: '宁平省华闾县宁海乡海岩村',
     intro: { vi: 'Khu nghỉ boutique theo phong cách bungalow, sát cổng vào Tràng An, nổi tiếng với vườn và hồ bơi riêng ở một số phòng.', en: 'A boutique bungalow-style property right at the Tràng An entrance, known for its gardens and some rooms with private pools.', zh: '平房式精品度假地，紧邻长安入口，以花园及部分带私人泳池的客房闻名。' },
     contact: { phone: '+84 378 253 555', email: 'contact@tamcocgarden.com', website: null, facebook: null },
     checkin: '15:00', checkout: '11:00',
@@ -628,7 +629,7 @@ const STAY_DETAILS = {
     ],
   },
   'hidden-charm': {
-    address: 'No. 9, Tam Cốc – Bích Động Tourist Center, Ninh Thắng, Hoa Lư District, Ninh Bình',
+    address: 'No. 9, Tam Cốc – Bích Động Tourist Center, Ninh Thắng, Hoa Lư District, Ninh Bình', addressZh: '宁平省华闾县宁胜三谷-碧洞旅游中心9号',
     intro: { vi: 'Khách sạn 4 sao nhìn ra ruộng lúa và núi đá vôi, ngay trong khu du lịch Tam Cốc – Bích Động.', en: 'A 4-star hotel overlooking rice paddies and limestone peaks, inside the Tam Cốc – Bích Động tourist area.', zh: '面朝稻田与喀斯特山峰的四星级酒店，位于三谷-碧洞旅游区内。' },
     contact: { phone: '+84 229 388 8555', email: null, website: 'https://www.hiddencharmresort.com', facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -642,7 +643,7 @@ const STAY_DETAILS = {
     ],
   },
   'tam-coc-serenity': {
-    address: 'Tam Coc Road, Ninh Bình',
+    address: 'Tam Coc Road, Ninh Bình', addressZh: '宁平省三谷路',
     intro: { vi: 'Khách sạn & bungalow quy mô vừa gần Tam Cốc, có hồ bơi ngoài trời và dịch vụ thuê xe đạp.', en: 'A mid-size hotel & bungalow property near Tam Cốc with an outdoor pool and bicycle rental.', zh: '靠近三谷的中型酒店与平房，设有室外泳池及自行车租借服务。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -656,7 +657,7 @@ const STAY_DETAILS = {
     ],
   },
   'trang-an-garden': {
-    address: 'Khê Hạ, Ninh Xuân, Hoa Lư District, Ninh Bình',
+    address: 'Khê Hạ, Ninh Xuân, Hoa Lư District, Ninh Bình', addressZh: '宁平省华闾县宁春乡溪下村',
     intro: { vi: 'Resort nhỏ giữa vùng Ninh Hải, cách cổng Tràng An khoảng 1 phút di chuyển.', en: 'A small resort in the Ninh Hải area, about a 1-minute drive from the Tràng An gate.', zh: '位于宁海地区的小型度假村，距长安入口约1分钟车程。' },
     contact: { phone: '+84 944 716 633', email: null, website: null, facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -670,7 +671,7 @@ const STAY_DETAILS = {
     ],
   },
   'friendly-homestay': {
-    address: 'Tam Cốc Wharf (Bến thuyền Tam Cốc), Văn Lâm, Ninh Hải, Hoa Lư, Ninh Bình',
+    address: 'Tam Cốc Wharf (Bến thuyền Tam Cốc), Văn Lâm, Ninh Hải, Hoa Lư, Ninh Bình', addressZh: '宁平省华闾县宁海乡文林村三谷码头',
     intro: { vi: 'Homestay gia đình ngay bến thuyền Tam Cốc, không gian ấm cúng, phù hợp khách ba lô và gia đình.', en: 'A family-run homestay right at the Tam Cốc pier, with a cosy feel suited to backpackers and families alike.', zh: '位于三谷码头的家庭式民宿，氛围温馨，适合背包客与家庭旅客。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     checkin: '14:00', checkout: '11:00',
@@ -684,7 +685,7 @@ const STAY_DETAILS = {
     ],
   },
   'nam-cuong': {
-    address: 'No. 538 Trần Hưng Đạo, Lộc Vượng Ward, Nam Định',
+    address: 'No. 538 Trần Hưng Đạo, Lộc Vượng Ward, Nam Định', addressZh: '南定市禄旺坊陈兴道街538号',
     intro: { vi: 'Khách sạn 4 sao trung tâm TP. Nam Định, gần Tháp Nam Định và sân vận động Thiên Trường.', en: 'A 4-star hotel in central Nam Định city, close to the Nam Định Flag Tower and Thiên Trường Stadium.', zh: '位于南定市中心的四星级酒店，靠近南定旗塔与天长体育场。' },
     contact: { phone: '+84 228 367 6888', email: 'rsvn@namcuongnamdinhotel.vn', website: null, facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -710,7 +711,7 @@ const STAY_DETAILS = {
     ],
   },
   'muong-thanh-hanam': {
-    address: 'Khu vực Bắc cầu Hồng Phú, Phường Quang Trung, TP. Phủ Lý, Hà Nam',
+    address: 'Khu vực Bắc cầu Hồng Phú, Phường Quang Trung, TP. Phủ Lý, Hà Nam', addressZh: '河南省府里市光中坊洪富桥北区',
     intro: { vi: 'Khách sạn 4–5 sao bên sông Đáy, thuộc chuỗi Mường Thanh, phục vụ cả khách công vụ và nghỉ dưỡng.', en: 'A 4–5 star hotel on the bank of the Đáy River, part of the Mường Thanh chain, serving both business and leisure guests.', zh: '位于沓江畔的4-5星级酒店，隶属芒清连锁，兼顾商务与休闲客群。' },
     contact: { phone: '+84 226 362 2222', email: null, website: null, facebook: null },
     checkin: '14:00', checkout: '12:00',
@@ -720,15 +721,25 @@ const STAY_DETAILS = {
       { id: 'suite', name: { vi: 'Suite', en: 'Suite', zh: '套房' }, capacity: 3, pricePerNight: 2000000, extraGuestFee: 350000, facilities: [FAC.ac, FAC.wifi, FAC.breakfast, FAC.bathtub, FAC.spa] },
     ],
     reviews: [
-      { author: 'Trang', stars: 4, text: { vi: 'Phòng rộng, có hồ bơi và sân tennis, phù hợp nghỉ cuối tuần.', en: 'Spacious rooms, a pool and a tennis court — good for a weekend stay.', zh: '房间宽敞，设有泳池和网球场，适合周末度假。' } },
+      { author: 'Trang', stars: 4, text: { vi: 'Phòng rộng, có hồ bơi và sân tennis, phù hợp nghỉ cuối tuần.', en: 'Spacious rooms, a pool and a tennis court - good for a weekend stay.', zh: '房间宽敞，设有泳池和网球场，适合周末度假。' } },
     ],
   },
 };
 
 // ----- Attractions & entertainment: ticket categories, visiting guidelines, verified visitor-centre phone where available -----
 const ATTRACTION_DETAILS = {
+  'boat-rowing': {
+    address: 'Bến thuyền Tam Cốc - Trường Yên, Xã Ninh Hải, Huyện Hoa Lư, Ninh Bình', addressZh: '宁平省华闾县宁海乡三谷-长安码头',
+    guidelines: { vi: 'Nên đặt trước vào cuối tuần và mùa cao điểm; mỗi thuyền chở tối đa 2 khách cùng người chèo.', en: 'Book ahead on weekends and in peak season; each boat carries up to two guests plus the rower.', zh: '周末及旺季建议提前预订；每艘船最多可载两名乘客及一名船夫。' },
+    contact: { phone: null, email: null, website: null, facebook: null },
+    ticketTypes: [
+      { id: 'adult', label: { vi: 'Người lớn', en: 'Adult', zh: '成人' }, price: 150000 },
+      { id: 'child', label: { vi: 'Trẻ em 1–1.3m', en: 'Child 1–1.3m tall', zh: '儿童（1-1.3米）' }, price: 75000 },
+    ],
+    priceSource: { vi: 'Giá minh hoạ, tổng hợp công khai 2025', en: 'Illustrative price, publicly reported 2025', zh: '示例价格，2025年公开数据汇总' },
+  },
   'trang-an': {
-    address: 'Khu du lịch sinh thái Tràng An, Xã Ninh Hải, Huyện Hoa Lư, Ninh Bình',
+    address: 'Khu du lịch sinh thái Tràng An, Xã Ninh Hải, Huyện Hoa Lư, Ninh Bình', addressZh: '宁平省华闾县宁海乡长安生态旅游区',
     guidelines: { vi: 'Mặc trang phục gọn nhẹ, mang theo mũ/nón và nước uống; nên đặt thuyền buổi sáng sớm để tránh nắng gắt và đông khách.', en: 'Wear light clothing and bring a hat and water; book a boat in the early morning to avoid the midday heat and crowds.', zh: '建议穿轻便衣物，携带帽子和饮用水；建议清晨预订船票以避开烈日与人流高峰。' },
     contact: { phone: '02293.891.326', email: 'banquanlytrangan@gmail.com', website: 'https://www.trangandanhthang.vn', facebook: null },
     ticketTypes: [
@@ -739,11 +750,11 @@ const ATTRACTION_DETAILS = {
     rating: 4.8, reviewCount: 2140,
     reviews: [
       { author: 'Hannah (DE)', stars: 5, text: { vi: 'Cảnh đẹp đến nghẹt thở, người chèo thuyền rất chuyên nghiệp.', en: 'Breathtaking scenery, and the boat rowers were very professional.', zh: '风景美得令人屏息，船夫非常专业。' } },
-      { author: 'Quân', stars: 5, text: { vi: 'Nên đi sớm để tránh đông, tip cho người chèo thuyền là nên làm.', en: 'Go early to beat the crowds — tipping the rower is customary and appreciated.', zh: '建议早去避开人群，给船夫小费是惯例。' } },
+      { author: 'Quân', stars: 5, text: { vi: 'Nên đi sớm để tránh đông, tip cho người chèo thuyền là nên làm.', en: 'Go early to beat the crowds - tipping the rower is customary and appreciated.', zh: '建议早去避开人群，给船夫小费是惯例。' } },
     ],
   },
   'tam-coc': {
-    address: 'Bến thuyền Tam Cốc, Xã Ninh Hải, Huyện Hoa Lư, Ninh Bình',
+    address: 'Bến thuyền Tam Cốc, Xã Ninh Hải, Huyện Hoa Lư, Ninh Bình', addressZh: '宁平省华闾县宁海乡三谷码头',
     guidelines: { vi: 'Mùa lúa chín (tháng 5–6) đông khách nhất; nên mặc áo chống nắng vì phần lớn hành trình không có bóng râm.', en: 'The rice-ripening season (May–June) is busiest; wear sun protection as most of the route has no shade.', zh: '稻田成熟季（5-6月）游客最多；建议做好防晒，因大部分航程无遮荫。' },
     contact: { phone: '+84.2296.270.373', email: null, website: null, facebook: null },
     ticketTypes: [
@@ -753,12 +764,12 @@ const ATTRACTION_DETAILS = {
     priceSource: { vi: 'Giá tham khảo, tổng hợp công khai 2025', en: 'Reference price, publicly reported 2025', zh: '参考价格，2025年公开数据汇总' },
     rating: 4.7, reviewCount: 1860,
     reviews: [
-      { author: 'Marco (IT)', stars: 5, text: { vi: 'Đúng là "Hạ Long trên cạn", đáng đồng tiền bát gạo.', en: 'Truly "Hạ Long Bay on land" — worth every đồng.', zh: '名副其实的"陆上下龙湾"，物超所值。' } },
+      { author: 'Marco (IT)', stars: 5, text: { vi: 'Đúng là "Hạ Long trên cạn", đáng đồng tiền bát gạo.', en: 'Truly "Hạ Long Bay on land" - worth every đồng.', zh: '名副其实的"陆上下龙湾"，物超所值。' } },
     ],
   },
   'hang-mua': {
-    address: 'Thôn Khê Hạ, Xã Ninh Xuân, Huyện Hoa Lư, Ninh Bình',
-    guidelines: { vi: 'Gần 500 bậc đá, nên mang giày thể thao và nước uống; tránh giờ trưa nắng gắt.', en: 'Nearly 500 stone steps — wear sports shoes and bring water; avoid the harshest midday sun.', zh: '近500级石阶，建议穿运动鞋并携带饮用水；避开正午烈日时段。' },
+    address: 'Thôn Khê Hạ, Xã Ninh Xuân, Huyện Hoa Lư, Ninh Bình', addressZh: '宁平省华闾县宁春乡溪下村',
+    guidelines: { vi: 'Gần 500 bậc đá, nên mang giày thể thao và nước uống; tránh giờ trưa nắng gắt.', en: 'Nearly 500 stone steps - wear sports shoes and bring water; avoid the harshest midday sun.', zh: '近500级石阶，建议穿运动鞋并携带饮用水；避开正午烈日时段。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     ticketTypes: [
       { id: 'adult', label: { vi: 'Vé vào cổng', en: 'Entrance ticket', zh: '门票' }, price: 100000 },
@@ -770,8 +781,8 @@ const ATTRACTION_DETAILS = {
     ],
   },
   'bai-dinh': {
-    address: 'Xã Gia Sinh, Huyện Gia Viễn, Ninh Bình',
-    guidelines: { vi: 'Là nơi tâm linh — nên mặc trang phục kín đáo, giữ trật tự trong khu thờ tự.', en: 'A spiritual site — dress modestly and remain quiet inside the worship halls.', zh: '属宗教场所——请着装得体，殿内保持安静。' },
+    address: 'Xã Gia Sinh, Huyện Gia Viễn, Ninh Bình', addressZh: '宁平省嘉远县嘉生乡',
+    guidelines: { vi: 'Là nơi tâm linh - nên mặc trang phục kín đáo, giữ trật tự trong khu thờ tự.', en: 'A spiritual site - dress modestly and remain quiet inside the worship halls.', zh: '属宗教场所--请着装得体，殿内保持安静。' },
     contact: { phone: '1900 966 909', email: null, website: null, facebook: null },
     ticketTypes: [
       { id: 'cart-adult', label: { vi: 'Xe điện khứ hồi – người lớn', en: 'Round-trip electric cart – adult', zh: '电瓶车往返-成人' }, price: 100000 },
@@ -780,12 +791,12 @@ const ATTRACTION_DETAILS = {
     priceSource: { vi: 'Nguồn: Bảng giá vé 2025, Trung tâm Thông tin Xúc tiến Du lịch Ninh Bình (vào cửa chính miễn phí)', en: 'Source: 2025 ticket price list, Ninh Bình Tourism Promotion Information Center (main entry is free)', zh: '来源：宁平旅游推广信息中心2025年票价表（正门免费入场）' },
     rating: 4.5, reviewCount: 980,
     reviews: [
-      { author: 'Linh', stars: 5, text: { vi: 'Quần thể rộng lớn, nên đi xe điện để đỡ mất sức.', en: 'A vast complex — take the electric cart to save your energy.', zh: '建筑群很大，建议乘电瓶车以节省体力。' } },
+      { author: 'Linh', stars: 5, text: { vi: 'Quần thể rộng lớn, nên đi xe điện để đỡ mất sức.', en: 'A vast complex - take the electric cart to save your energy.', zh: '建筑群很大，建议乘电瓶车以节省体力。' } },
     ],
   },
   'hoa-lu': {
-    address: 'Xã Trường Yên, Huyện Hoa Lư, Ninh Bình',
-    guidelines: { vi: 'Khu di tích ngoài trời, nên tránh giờ nắng gắt buổi trưa; có thể kết hợp tham quan trong nửa buổi.', en: 'An open-air relic site — avoid the harshest midday sun; easy to combine with a half-day visit.', zh: '露天古迹，建议避开正午烈日；适合安排半日游览。' },
+    address: 'Xã Trường Yên, Huyện Hoa Lư, Ninh Bình', addressZh: '宁平省华闾县长安乡',
+    guidelines: { vi: 'Khu di tích ngoài trời, nên tránh giờ nắng gắt buổi trưa; có thể kết hợp tham quan trong nửa buổi.', en: 'An open-air relic site - avoid the harshest midday sun; easy to combine with a half-day visit.', zh: '露天古迹，建议避开正午烈日；适合安排半日游览。' },
     contact: { phone: '0915 299 377', email: null, website: null, facebook: null },
     ticketTypes: [
       { id: 'free', label: { vi: 'Vào cổng (miễn phí)', en: 'Entrance (free)', zh: '入场（免费）' }, price: 0 },
@@ -797,7 +808,7 @@ const ATTRACTION_DETAILS = {
     ],
   },
   'van-long': {
-    address: 'Xã Gia Vân, Huyện Gia Viễn, Ninh Bình',
+    address: 'Xã Gia Vân, Huyện Gia Viễn, Ninh Bình', addressZh: '宁平省嘉远县嘉云乡',
     guidelines: { vi: 'Giữ yên lặng trên thuyền để có cơ hội quan sát voọc mông trắng; nên đi sáng sớm hoặc chiều muộn.', en: 'Stay quiet on the boat for a chance to spot the Delacour\'s langur; early morning or late afternoon is best.', zh: '乘船时保持安静，有机会观察到白臀叶猴；建议清晨或傍晚前往。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     ticketTypes: [
@@ -810,7 +821,7 @@ const ATTRACTION_DETAILS = {
     ],
   },
   'phu-day': {
-    address: 'Xã Kim Thái, Huyện Vụ Bản, Nam Định',
+    address: 'Xã Kim Thái, Huyện Vụ Bản, Nam Định', addressZh: '南定省务本县金泰乡',
     guidelines: { vi: 'Lễ hội chính vào tháng 3 âm lịch rất đông đúc; ngày thường phù hợp để tham quan kiến trúc yên tĩnh.', en: 'The main festival in the 3rd lunar month draws huge crowds; weekdays are better for a quiet architectural visit.', zh: '农历三月的主庙会人潮拥挤；平日前往更适合安静地参观建筑。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     ticketTypes: [
@@ -819,12 +830,12 @@ const ATTRACTION_DETAILS = {
     priceSource: { vi: 'Giá tham khảo, tổng hợp công khai', en: 'Reference price, publicly reported', zh: '参考价格，公开数据汇总' },
     rating: 4.4, reviewCount: 215,
     reviews: [
-      { author: 'Thảo', stars: 4, text: { vi: 'Kiến trúc đẹp, nên tránh mùa lễ hội nếu không thích đông người.', en: 'Beautiful architecture — avoid festival season if you dislike crowds.', zh: '建筑精美，若不喜人多建议避开庙会季节。' } },
+      { author: 'Thảo', stars: 4, text: { vi: 'Kiến trúc đẹp, nên tránh mùa lễ hội nếu không thích đông người.', en: 'Beautiful architecture - avoid festival season if you dislike crowds.', zh: '建筑精美，若不喜人多建议避开庙会季节。' } },
     ],
   },
   'den-tran': {
-    address: 'Phường Lộc Vượng, TP. Nam Định',
-    guidelines: { vi: 'Lễ khai ấn đầu năm (đêm 14 tháng Giêng) rất đông; nên giữ trật tự và bảo quản tư trang.', en: 'The seal-opening ceremony (night of the 14th lunar day of Tết) draws huge crowds — stay orderly and mind your belongings.', zh: '正月十四夜开印仪式人潮极多；请保持秩序并看好随身物品。' },
+    address: 'Phường Lộc Vượng, TP. Nam Định', addressZh: '南定市禄旺坊',
+    guidelines: { vi: 'Lễ khai ấn đầu năm (đêm 14 tháng Giêng) rất đông; nên giữ trật tự và bảo quản tư trang.', en: 'The seal-opening ceremony (night of the 14th lunar day of Tết) draws huge crowds - stay orderly and mind your belongings.', zh: '正月十四夜开印仪式人潮极多；请保持秩序并看好随身物品。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     ticketTypes: [
       { id: 'adult', label: { vi: 'Vé vào cổng', en: 'Entrance ticket', zh: '门票' }, price: 20000 },
@@ -836,7 +847,7 @@ const ATTRACTION_DETAILS = {
     ],
   },
   'thinh-long': {
-    address: 'Thị trấn Thịnh Long, Huyện Hải Hậu, Nam Định',
+    address: 'Thị trấn Thịnh Long, Huyện Hải Hậu, Nam Định', addressZh: '南定省海后县盛龙镇',
     guidelines: { vi: 'Bãi biển mới phát triển, tiện nghi còn đơn giản; nên kiểm tra thời tiết trước khi đi vào mùa mưa bão.', en: 'A newly developing beach with still-simple amenities; check the weather before visiting in storm season.', zh: '新兴海滩，设施仍较简单；台风季节前往请先查看天气。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     ticketTypes: [
@@ -849,8 +860,8 @@ const ATTRACTION_DETAILS = {
     ],
   },
   'tam-chuc': {
-    address: 'Thị trấn Ba Sao, Huyện Kim Bảng, Hà Nam',
-    guidelines: { vi: 'Khuôn viên rất rộng — nên đi thuyền hoặc xe điện giữa các khu; mặc trang phục kín đáo khi vào điện thờ.', en: 'The grounds are vast — take the boat or electric car between areas; dress modestly inside the shrine halls.', zh: '园区占地辽阔——建议乘船或电瓶车往返各区；进入殿堂请着装得体。' },
+    address: 'Thị trấn Ba Sao, Huyện Kim Bảng, Hà Nam', addressZh: '河南省金榜县三星镇',
+    guidelines: { vi: 'Khuôn viên rất rộng - nên đi thuyền hoặc xe điện giữa các khu; mặc trang phục kín đáo khi vào điện thờ.', en: 'The grounds are vast - take the boat or electric car between areas; dress modestly inside the shrine halls.', zh: '园区占地辽阔--建议乘船或电瓶车往返各区；进入殿堂请着装得体。' },
     contact: { phone: null, email: null, website: null, facebook: null },
     ticketTypes: [
       { id: 'boat', label: { vi: 'Vé thuyền tham quan hồ', en: 'Lake boat tour ticket', zh: '游湖船票' }, price: 200000 },
@@ -859,7 +870,7 @@ const ATTRACTION_DETAILS = {
     priceSource: { vi: 'Giá tham khảo "gói trọn vé", tổng hợp công khai', en: 'Reference "full package" price, publicly reported', zh: '"全套票"参考价格，公开数据汇总' },
     rating: 4.5, reviewCount: 760,
     reviews: [
-      { author: 'Li Wei (CN)', stars: 5, text: { vi: 'Quy mô hoành tráng, đi thuyền ngắm hồ rất thư giãn.', en: 'Grand in scale — the lake boat ride is very relaxing.', zh: '规模宏大，游湖船程非常放松。' } },
+      { author: 'Li Wei (CN)', stars: 5, text: { vi: 'Quy mô hoành tráng, đi thuyền ngắm hồ rất thư giãn.', en: 'Grand in scale - the lake boat ride is very relaxing.', zh: '规模宏大，游湖船程非常放松。' } },
     ],
   },
 };

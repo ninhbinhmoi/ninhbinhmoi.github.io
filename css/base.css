@@ -1,0 +1,201 @@
+/* Ninh Bình prototype — design tokens, reset, layout shell, typography. Loaded first. */
+
+/* =========================================================================
+   NINH BÌNH — DESIGN SYSTEM
+   Evolved from the approved brand identity (logo + jade/vermilion core).
+   This file is the single source of visual truth for the whole site.
+   Every later page (Live / Work & Invest / Stories) must reuse these
+   tokens and component classes rather than inventing new ones.
+   ========================================================================= */
+
+/* Headings — iCiel UniSans, licensed .otf, loaded locally from assets/fonts/iciel-uni-sans/ */
+@font-face{
+  font-family: 'iCiel UniSans';
+  src: url('../assets/fonts/iciel-uni-sans/iCiel UniSans Thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'iCiel UniSans';
+  src: url('../assets/fonts/iciel-uni-sans/iCiel UniSans Thin Italic.otf') format('opentype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'iCiel UniSans';
+  src: url('../assets/fonts/iciel-uni-sans/iCiel UniSans Heavy.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'iCiel UniSans';
+  src: url('../assets/fonts/iciel-uni-sans/iCiel UniSans Heavy Italic.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Body copy — Be Vietnam Pro, .ttf, loaded locally from assets/fonts/Be_Vietnam_Pro/
+   Weights match the 5 in use across the site (400/500/600/700/800). If your actual
+   filenames differ from the standard Google-Fonts static names below, tell me the
+   exact names and I'll correct these src: paths. */
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  /* --- Color: brand core (2026 refresh — "Fresh · Modern · Vibrant · Heritage" palette) ---
+     Primary hue family moves from the original jade green to a river/sky blue, inspired by
+     the Mekong-delta waterways, sky and rice-plains of the merged province. Usage weights
+     below are the approved target mix (see the palette reference the client supplied). */
+  --color-primary:      #397FA8; /* Xanh thiên thanh (sky blue) — primary brand color, ~35% */
+  --color-primary-deep: #1C3E52; /* Deep ocean-blue, derived — dark sections, hero overlay, high-contrast text */
+  --color-bg:           #F7F8F2; /* Trắng ngọc (pearl white) — page background, ~25% */
+  --color-surface:      #FFFFFF; /* Card/surface background, pure white against the pearl bg */
+  --color-border:       #DCE6E1; /* Hairline borders, dividers — soft neutral tinted toward eco green */
+
+  /* --- Color: the accent tones named in the 2026 palette brief ---
+     Each "miền" (section identity) gets its own accent pairing:
+       Miền di sản (Heritage)     → primary blue + Vàng nắng (gold)
+       Miền đáng sống (Living)    → Xanh dòng sông (river) + Xanh sinh thái (eco green)
+       Miền lập nghiệp (Invest)   → Xanh đại dương (deep ocean blue) */
+  --color-river:      #87B6C6; /* Xanh dòng sông — Living-section flow accent, ~15% */
+  --color-river-deep: #387082; /* Deeper river-blue, derived — hover/active state for river-colored elements (pillars, buttons) */
+  --color-eco:        #91B99A; /* Xanh sinh thái — Living-section green accent, ~18% */
+  --color-gold:       #E6BE72; /* Vàng nắng — Heritage gold, sparing highlights: stat numbers, kickers, ~7% */
+  --color-vermilion:  #C9953D; /* Deeper bronze-gold, derived from Vàng nắng — Heritage hover/strong-emphasis states */
+  --color-slate:      #2C5F7C; /* Xanh đại dương (deep ocean blue), derived — "Miền lập nghiệp" / Invest persona */
+
+  /* --- Color: neutral text --- */
+  --color-charcoal: #26303A; /* Primary body-text color — cool-neutral, tuned to sit on the new blue-led palette */
+  --color-muted:    #5B6B72; /* Secondary / caption text */
+
+  /* --- Typography ---
+     Headings use iCiel UniSans (Thin 100 / Heavy 900, each with italic), a licensed
+     .otf loaded locally from assets/fonts/iciel-uni-sans/. It is a sans-serif display
+     face, so the fallback stack below is sans-serif too (not serif, unlike the old
+     Fraunces-based setup) — Be Vietnam Pro / system-ui keep headings legible and on-brand
+     for the instant before the local font finishes loading, or if a file is missing.
+     Body copy uses Be Vietnam Pro, loaded locally as .ttf from assets/fonts/Be_Vietnam_Pro/
+     (built for Vietnamese text). Lora (still via Google Fonts) stays reserved for the
+     .serif-accent italic pull-quotes only. */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; /* UI, body copy, nav, menus */
+  --font-display: 'iCiel UniSans', 'Be Vietnam Pro', system-ui, sans-serif; /* Headings (H1–H3) */
+  --font-serif: 'Lora', Georgia, serif; /* Editorial accents only (italic pull-quotes) */
+
+  /* Type scale (desktop). Mobile scales down via clamp().
+     Hierarchy per brief: H1 48–64px · H2 32–40px · H3 22–28px · body 16–18px · caption 12–14px. */
+  --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
+  --text-xl: 26px; --text-2xl: 32px; --text-3xl: 40px; --text-4xl: 60px;
+
+  /* --- Spacing scale (4px base unit) --- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+
+  /* Shared vertical rhythm for content blocks (cards, panels, listing items,
+     feature blocks, page sections). Used instead of one-off margin overrides —
+     see the blocks tagged "vrhythm" below. */
+  --block-vmargin: 8px;
+
+  /* --- Shape & elevation --- */
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-pill: 999px;
+  --shadow-card: 0 10px 24px -16px rgba(15,46,43,.35);
+}
+
+/* Breakpoints used consistently across the file (documented, not CSS vars —
+   media queries can't read custom properties):
+     mobile  : < 640px
+     tablet  : 640–959px
+     desktop : >= 960px                                                    */
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-bg);color:var(--color-charcoal);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;font-size:var(--text-base);line-height:1.6}
+a{color:var(--color-primary)}
+.icon svg{width:1em;height:1em;display:block}
+.icon{display:inline-flex;color:var(--color-primary)}
+.btn .icon{color:inherit;width:16px;height:16px;flex:none}
+img{max-width:100%;display:block}
+
+/* ---- layout shell ---- */
+.shell{max-width:1180px;margin:0 auto;padding:0 var(--space-5)}
+/* Page-level content sections (home/experience/live/work/stories/detail blocks all
+   use this class). Adjacent sections' margins collapse in normal flow, so this
+   yields a clean 8px seam between sections without doubling up. Hero/detail-hero
+   sections intentionally don't use this class — they're meant to sit flush
+   against the top bar / sit full-bleed, so they keep their own padding only. */
+.section{margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.section-head{margin-top:8px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(251,246,234,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--color-border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-5);max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--color-primary-deep)}
+.brand .emblem{width:36px;height:36px;flex:none}
+.brand .wordmark{font-weight:800;letter-spacing:.3px;font-size:17px;line-height:1.1}
+.brand .wordmark small{display:block;font-weight:600;font-size:10px;letter-spacing:1.5px;color:var(--color-vermilion)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;color:var(--color-primary-deep);font-weight:600;font-size:14px;padding:8px 12px;border-radius:var(--radius-pill);transition:background .15s}
+.navlinks a:hover{background:#00756614}
+.navlinks a.active{background:var(--color-primary);color:#fff}
+.langswitch{display:flex;gap:2px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-pill);padding:3px}
+.langswitch button{border:0;background:transparent;font-family:inherit;font-weight:700;font-size:12px;padding:6px 10px;border-radius:var(--radius-pill);cursor:pointer;color:var(--color-muted)}
+.langswitch button.active{background:var(--color-primary-deep);color:#fff}
+@media (max-width:639px){ .navlinks{order:3;width:100%;justify-content:center;padding-top:8px} .topbar-inner{flex-wrap:wrap} }
+
+footer{border-top:1px solid var(--color-border);padding:var(--space-7) 0 0;color:var(--color-muted);font-size:var(--text-sm);background:var(--color-surface)}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:var(--space-6);padding-bottom:var(--space-6)}
+@media (max-width:959px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){.footer-grid{grid-template-columns:1fr}}
+.footer-col h5{margin:0 0 10px;color:var(--color-primary-deep);font-size:13px;letter-spacing:.5px;text-transform:uppercase;font-weight:800}
+.footer-links{display:flex;flex-direction:column;gap:7px}
+.footer-links a{color:var(--color-muted);text-decoration:none;font-size:13px}
+.footer-links a:hover{color:var(--color-primary)}
+.social-row{display:flex;gap:8px}
+.social-ico{width:34px;height:34px;border-radius:50%;border:1px solid var(--color-border);display:flex;align-items:center;justify-content:center;color:var(--color-primary-deep);text-decoration:none}
+.social-ico svg{width:16px;height:16px}
+.social-ico:hover{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.footer-bottom{border-top:1px solid var(--color-border);padding:var(--space-4) 0;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+
+/* ---- typography ---- */
+.kicker{font-size:var(--text-xs);font-weight:800;letter-spacing:2.5px;color:var(--color-vermilion);text-transform:uppercase}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:var(--space-2) 0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,var(--text-4xl))}
+h2{font-size:clamp(26px,3.6vw,var(--text-3xl))}
+h3{font-size:clamp(22px,2.4vw,var(--text-xl))}
+.lead{font-size:var(--text-lg);color:var(--color-muted);line-height:1.6;max-width:62ch}
+.serif-accent{font-family:var(--font-serif);font-style:italic;font-weight:600;color:var(--color-primary)}
+

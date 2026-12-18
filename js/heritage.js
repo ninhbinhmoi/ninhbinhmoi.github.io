@@ -1,7 +1,7 @@
 /* ============================================================================
-   DẤU CHÂN DI SẢN — HERITAGE FOOTPRINTS (flexible itineraries)
+   DẤU CHÂN DI SẢN - HERITAGE FOOTPRINTS (flexible itineraries)
    + demo reviews/ratings feedback (shared by restaurant/stay/attraction pages)
-   State, NFC check-in simulation (demo only — never claims to read a real
+   State, NFC check-in simulation (demo only - never claims to read a real
    NFC chip or verify actual location), and page renderers. Routes handled
    here: #heritage  #heritage-journey/:id  #heritage-passport  #heritage-map
    ============================================================================ */
@@ -133,7 +133,7 @@ function heritageBannerHtml(){
   return `<div class="heritage-banner">
     <div class="heritage-banner-text">
       <div class="kicker" style="color:var(--color-gold)">${t('heritage.bannerKicker')}</div>
-      <h2 style="margin:2px 0 4px;color:#fff">${t('heritage.bannerTitle')}</h2>
+      <h2 style="margin:10px 0 4px;color:#fff">${t('heritage.bannerTitle')}</h2>
       <p class="serif-accent" style="color:#EFE9D8;font-style:italic">${t('heritage.bannerTag')}</p>
     </div>
     <a href="#heritage" class="btn btn-primary">${t('heritage.bannerCta')}</a>
@@ -187,7 +187,7 @@ function renderHeritageLanding(){
 /* ---------------- journey detail: demo itinerary (read-only) ---------------- */
 function itineraryItemHtml(it){
   if(it.type==='note'){
-    return `<div class="itinerary-row itinerary-note"><span class="it-time">${it.time}</span><span class="muted">${tr(it.text)}</span></div>`;
+    return `<div class="itinerary-row itinerary-note"><div class="it-time-col"><span class="it-time">${it.time}</span></div><span class="muted">${tr(it.text)}</span></div>`;
   }
   const obj = it.type==='attraction' ? ATTRACTIONS.find(x=>x.id===it.id)
     : it.type==='restaurant' ? RESTAURANTS.find(x=>x.id===it.id)
@@ -214,9 +214,8 @@ function checkinButtonHtml(attractionId){
 /* ---------------- flexible "your selected destinations" + alternatives ---------------- */
 function selectedStopRowHtml(a, journeyId, isActive, alternatives){
   const d = ATTRACTION_DETAILS[a.id] || {};
-  const price = (d.ticketTypes && d.ticketTypes[0]) ? (d.ticketTypes[0].price===0 ? '—' : vnd(d.ticketTypes[0].price)) : '';
+  const price = (d.ticketTypes && d.ticketTypes[0]) ? (d.ticketTypes[0].price===0 ? '-' : vnd(d.ticketTypes[0].price)) : '';
   const visited = isVisited(a.id);
-  const altOptions = alternatives.map(alt=>`<option value="${alt.id}">${tr(alt.name)}</option>`).join('');
   return `<div class="selected-stop-row">
     <div class="it-body" style="flex:1">
       <div class="it-head"><a href="#attraction/${a.id}">${tr(a.name)}</a><span class="tag-cat">${tr(ATTR_CATEGORY_LABELS[destinationCategory(a)])}</span></div>
@@ -224,7 +223,7 @@ function selectedStopRowHtml(a, journeyId, isActive, alternatives){
       ${isActive ? checkinButtonHtml(a.id) : (visited ? `<div class="checkin-row"><span class="checkin-done">${t('heritage.checkinDoneBtn')}</span></div>` : '')}
     </div>
     <div class="selected-stop-actions">
-      <select class="replace-select" data-journey="${journeyId}" data-old="${a.id}"><option value="">${t('heritage.replaceBtn')}</option>${altOptions}</select>
+      <button type="button" class="btn btn-ghost btn-sm replace-stop-btn" data-journey="${journeyId}" data-old="${a.id}">${t('heritage.replaceBtn')}</button>
       <button class="btn btn-ghost btn-sm remove-stop-btn" data-journey="${journeyId}" data-remove="${a.id}">${t('heritage.removeBtn')}</button>
     </div>
   </div>`;
@@ -246,7 +245,7 @@ function alternativeDestinationCardHtml(a, journeyId){
     </div>
     <div class="card-foot">
       <span class="price">${price}</span>
-      <button class="btn btn-primary btn-sm add-stop-btn" data-journey="${journeyId}" data-add="${a.id}">${t('heritage.addToItineraryBtn')}</button>
+      <button class="btn btn-primary btn-card add-stop-btn" data-journey="${journeyId}" data-add="${a.id}">${t('heritage.addToItineraryBtn')}</button>
     </div>
   </div>`;
 }
@@ -312,11 +311,11 @@ function renderHeritageJourney(id){
 
         <h2 id="hj-customize" style="margin-top:34px">${t('heritage.selectedStopsTitle')}</h2>
         <p class="muted">${t('heritage.selectedStopsNote')}</p>
-        <div class="selected-stops-list">${selectedRows || `<p class="muted">—</p>`}</div>
+        <div class="selected-stops-list">${selectedRows || `<p class="muted">-</p>`}</div>
 
         <h2 style="margin-top:34px">${t('heritage.altDestinationsTitle')}</h2>
-        <p class="muted">${t('heritage.altDestinationsNote')}${atMax ? ' — '+t('heritage.maxStopsReached'):''}</p>
-        <div class="grid grid-3">${altCards || `<p class="muted">—</p>`}</div>
+        <p class="muted">${t('heritage.altDestinationsNote')}${atMax ? ' - '+t('heritage.maxStopsReached'):''}</p>
+        <div class="grid grid-3">${altCards || `<p class="muted">-</p>`}</div>
 
         <h2 style="margin-top:34px">${t('heritage.transportSuggTitle')}</h2>
         ${transportRows.length ? `<table class="price-table transport-leg-table">
@@ -324,13 +323,13 @@ function renderHeritageJourney(id){
           <tbody>${transportRows.map(r=>{
             const low = Math.min(...r.fares.map(f=>f.low)), high = Math.max(...r.fares.map(f=>f.high));
             return `<tr><td>${tr(r.from.name)}</td><td>${tr(r.to.name)}</td><td>~${r.dist.toFixed(1)} km</td><td>${tr(VEHICLE_CATEGORY_LABELS[r.cat])}</td><td class="price-cell"><a href="#transport/${r.from.id}|${r.to.id}">${vnd(low)}–${vnd(high)}</a></td></tr>`;
-          }).join('')}</tbody></table>` : `<p class="muted">—</p>`}
+          }).join('')}</tbody></table>` : `<p class="muted">-</p>`}
         <p class="note illustrative">${t('transport.estimateDisclaimer')}</p>
 
         <h2 style="margin-top:34px">${t('heritage.nearbyFoodTitle')}</h2>
-        <div class="grid grid-3">${nearby.restaurants.map(restaurantCard).join('') || '<p class="muted">—</p>'}</div>
+        <div class="grid grid-3">${nearby.restaurants.map(restaurantCard).join('') || '<p class="muted">-</p>'}</div>
         <h2 style="margin-top:34px">${t('heritage.nearbyStayTitle')}</h2>
-        <div class="grid grid-3">${nearby.stays.map(stayCard).join('') || '<p class="muted">—</p>'}</div>
+        <div class="grid grid-3">${nearby.stays.map(s=>stayCard(s,'compact')).join('') || '<p class="muted">-</p>'}</div>
       </div>
       <aside class="detail-side">
         <div class="info-card">
@@ -405,26 +404,29 @@ function bindHeritageJourneyEvents(id){
   document.querySelectorAll('.remove-stop-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const journeyId = btn.dataset.journey, attId = btn.dataset.remove;
-      if(window.confirm(t('heritage.removeConfirm'))){
+      openConfirmPopup(t('heritage.removeConfirm'), t('heritage.confirmYes'), t('heritage.confirmCancel'), ()=>{
         removeStopFromJourney(journeyId, attId);
         render({keepScroll:true});
-      }
+      });
     });
   });
-  document.querySelectorAll('.replace-select').forEach(sel=>{
-    sel.addEventListener('change', ()=>{
-      const journeyId = sel.dataset.journey, oldId = sel.dataset.old, newId = sel.value;
-      if(!newId) return;
+  document.querySelectorAll('.replace-stop-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const journeyId = btn.dataset.journey, oldId = btn.dataset.old;
       const ordered = orderedSelectedStops(journeyId);
-      const delta = detourDeltaKm(ordered, oldId, newId);
-      const oldName = tr(ATTRACTIONS.find(a=>a.id===oldId).name);
-      const newName = tr(ATTRACTIONS.find(a=>a.id===newId).name);
-      const template = delta > 8 ? t('heritage.detourWarning') : t('heritage.confirmReplace');
-      const msg = template.replace('{old}',oldName).replace('{new}',newName).replace('{km}', Math.round(Math.abs(delta)));
-      if(window.confirm(msg)){
-        replaceStopInJourney(journeyId, oldId, newId);
-        render({keepScroll:true});
-      } else { sel.value = ''; }
+      const alts = ATTRACTIONS.filter(a=>!ordered.includes(a.id));
+      if(!alts.length) return;
+      openPickerPopup(t('heritage.replaceBtn'), alts.map(alt=>({value:alt.id, label:tr(alt.name)})), (newId)=>{
+        const delta = detourDeltaKm(ordered, oldId, newId);
+        const oldName = tr(ATTRACTIONS.find(a=>a.id===oldId).name);
+        const newName = tr(ATTRACTIONS.find(a=>a.id===newId).name);
+        const template = delta > 8 ? t('heritage.detourWarning') : t('heritage.confirmReplace');
+        const msg = template.replace('{old}',oldName).replace('{new}',newName).replace('{km}', Math.round(Math.abs(delta)));
+        openConfirmPopup(msg, t('heritage.confirmYes'), t('heritage.confirmCancel'), ()=>{
+          replaceStopInJourney(journeyId, oldId, newId);
+          render({keepScroll:true});
+        });
+      });
     });
   });
 
@@ -570,7 +572,7 @@ function buildHeritageCanvas(){
   const pct = Math.round(100*visitedCount/allIds.length);
 
   ctx.fillStyle = '#2B2B28'; ctx.font = '600 28px "Be Vietnam Pro", sans-serif';
-  ctx.fillText(j ? tr(j.name) : 'Ninh Bình', 60, 225);
+  ctx.fillText(j ? tr(j.name) : ln('Ninh Bình'), 60, 225);
 
   const mapX=60, mapY=260, mapW=560, mapH=420;
   ctx.fillStyle = '#FFFDF7'; ctx.fillRect(mapX,mapY,mapW,mapH);
@@ -597,7 +599,7 @@ function buildHeritageCanvas(){
   wrapCanvasText(ctx, t('heritage.bannerTag'), 60, 740, 960, 34);
 
   ctx.fillStyle = '#9db8b0'; ctx.font='500 18px "Be Vietnam Pro", sans-serif';
-  ctx.fillText('ninhbinh-project.example — academic place-branding prototype', 60, 1030);
+  ctx.fillText('ninhbinh-project.example - academic place-branding prototype', 60, 1030);
   return canvas;
 }
 async function exportHeritageImage(){
@@ -651,7 +653,7 @@ function bindHeritageMapEvents(){
 }
 
 /* ============================================================================
-   DEMO REVIEWS & FEEDBACK (Part 4) — used on restaurant/stay/attraction pages.
+   DEMO REVIEWS & FEEDBACK (Part 4) - used on restaurant/stay/attraction pages.
    Submissions are stored only in this browser's localStorage and are clearly
    labeled as user-generated demo content, never presented as verified reviews.
    ============================================================================ */
@@ -664,7 +666,7 @@ function addDemoReview(kind,id,{name,rating,text}){
   const safe = s => (s||'').toString().trim().slice(0,400);
   heritageState.reviews[key].unshift({
     id: key+':'+Date.now()+':'+Math.random().toString(36).slice(2,6),
-    name: safe(name) || '—',
+    name: safe(name) || '-',
     rating: Math.min(5, Math.max(1, parseInt(rating,10)||5)),
     text: safe(text),
     ts: new Date().toISOString(),
@@ -714,10 +716,15 @@ function demoFeedbackSectionHtml(kind, itemId, displayName, areaText){
     <p class="note illustrative">${t('review.demoReviewsNote')}</p>
     ${demoList}
     <form class="booking-form demo-review-form" id="review-form-${kind}-${itemId}" data-kind="${kind}" data-id="${itemId}">
-      <label>${t('review.yourRatingLabel')}<select name="rating" required>${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select></label>
+      <label>${t('review.yourRatingLabel')}
+        <div class="star-input" data-rating="0" role="radiogroup" aria-label="${t('review.yourRatingLabel')}">
+          ${[1,2,3,4,5].map(n=>`<span class="star-input-star" data-value="${n}" role="radio" aria-checked="false" tabindex="0">★</span>`).join('')}
+        </div>
+        <input type="hidden" name="rating" value="0">
+      </label>
       <label>${t('review.yourNameLabel')}<input type="text" name="name" required maxlength="60"></label>
-      <label>${t('review.yourCommentLabel')}<textarea name="text" rows="3" required maxlength="400"></textarea></label>
-      <button type="submit" class="btn btn-primary" style="margin-top:8px">${t('review.submitReviewBtn')}</button>
+      <label>${t('review.yourCommentLabel')}<textarea name="text" rows="5" required maxlength="400"></textarea></label>
+      <button type="submit" class="btn btn-primary btn-compact" style="margin-top:8px">${t('review.submitReviewBtn')}</button>
     </form>
     <h4 style="margin-top:22px">${t('review.externalLinksTitle')}</h4>
     <p class="muted" style="font-size:13px">${t('review.externalLinksNote')}</p>
@@ -727,10 +734,32 @@ function demoFeedbackSectionHtml(kind, itemId, displayName, areaText){
 function bindDemoFeedbackEvents(kind, itemId){
   const form = document.getElementById(`review-form-${kind}-${itemId}`);
   if(form){
+    const starWrap = form.querySelector('.star-input');
+    const hiddenInput = form.querySelector('input[name="rating"]');
+    const stars = starWrap ? Array.from(starWrap.querySelectorAll('.star-input-star')) : [];
+    const paint = (n) => stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.value,10) <= n));
+    if(starWrap){
+      stars.forEach(star => {
+        star.addEventListener('mouseenter', () => paint(parseInt(star.dataset.value,10)));
+        star.addEventListener('click', () => {
+          const v = parseInt(star.dataset.value,10);
+          starWrap.dataset.rating = v;
+          hiddenInput.value = v;
+          stars.forEach(s => s.setAttribute('aria-checked', s.dataset.value===String(v) ? 'true' : 'false'));
+          paint(v);
+        });
+        star.addEventListener('keydown', e => {
+          if(e.key==='Enter' || e.key===' '){ e.preventDefault(); star.click(); }
+        });
+      });
+      starWrap.addEventListener('mouseleave', () => paint(parseInt(starWrap.dataset.rating,10)||0));
+    }
     form.addEventListener('submit', e=>{
       e.preventDefault();
       const fd = new FormData(form);
-      addDemoReview(kind, itemId, { name: fd.get('name'), rating: parseInt(fd.get('rating'),10), text: fd.get('text') });
+      const rating = parseInt(fd.get('rating'),10);
+      if(!rating){ if(starWrap) starWrap.classList.add('star-input-error'); return; }
+      addDemoReview(kind, itemId, { name: fd.get('name'), rating, text: fd.get('text') });
       render({keepScroll:true});
     });
   }

@@ -1,0 +1,84 @@
+/* Ninh Bình prototype — DẤU CHÂN DI SẢN (Heritage Footprints) feature styles. */
+
+/* ============================================================================
+   DẤU CHÂN DI SẢN — Heritage Footprints feature
+   ============================================================================ */
+.heritage-banner{background:linear-gradient(120deg,var(--color-primary-deep),#163f3b);border-radius:var(--radius-lg);padding:var(--space-6);display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.heritage-banner-text{flex:1;min-width:240px}
+.heritage-card .card-art{background:#00756614}
+.heritage-level-badge{align-self:flex-start;background:var(--color-primary);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 10px;border-radius:var(--radius-pill);text-transform:uppercase}
+.back-link-dark{display:inline-flex;align-items:center;gap:6px;color:var(--color-primary-deep);text-decoration:none;font-weight:700;font-size:13px;margin-bottom:14px;padding:8px 16px 8px 12px;border-radius:var(--radius-pill);background:var(--color-surface);border:1px solid var(--color-border);transition:background .15s,transform .15s}
+.back-link-dark:hover{background:var(--color-bg);text-decoration:none;transform:translateX(-2px)}
+
+.heritage-journey-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.heritage-progress{margin-top:14px;max-width:520px}
+.progress-label{font-size:13px;font-weight:700;color:var(--color-primary-deep);margin-bottom:6px}
+.progress-bar{height:10px;border-radius:var(--radius-pill);background:var(--color-border);overflow:hidden}
+.progress-fill{height:100%;background:var(--color-primary);border-radius:var(--radius-pill);transition:width .3s}
+.heritage-congrats{margin-top:16px;background:#FFC53D22;border:1px solid #FFC53D66;border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);font-weight:800;color:var(--color-primary-deep)}
+
+.heritage-day{margin-bottom:28px}
+.itinerary-list{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--color-border);margin-left:6px}
+.itinerary-row{display:flex;gap:16px;padding:14px 0 14px 18px;position:relative;border-bottom:1px dashed var(--color-border);margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.itinerary-row:last-child{border-bottom:none}
+.itinerary-row::before{content:"";position:absolute;left:-7px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--color-primary);border:2px solid var(--color-surface)}
+.itinerary-note{padding-top:8px;padding-bottom:8px}
+.itinerary-note::before{background:var(--color-gold)}
+.it-time-col{flex:none;width:92px;display:flex;flex-direction:column;gap:2px}
+.it-time{font-weight:800;font-size:14px;color:var(--color-primary-deep)}
+.it-travel{font-size:11px;color:var(--color-muted)}
+.it-body{flex:1}
+.it-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.it-head a{color:var(--color-charcoal);text-decoration:none}
+.it-head a:hover{color:var(--color-primary)}
+.tag-essential,.tag-optional{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:var(--radius-pill)}
+.tag-essential{background:#00756622;color:var(--color-primary-deep)}
+.tag-optional{background:#E3D9C2;color:var(--color-muted)}
+.checkin-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.checkin-done{color:var(--color-primary);font-weight:800;font-size:13px}
+.btn-sm{padding:8px 14px;font-size:12px}
+.nfc-btn{position:relative}
+.nfc-btn.nfc-scanning{background:var(--color-gold);color:var(--color-primary-deep);animation:nfc-pulse 1s ease-in-out infinite}
+@keyframes nfc-pulse{0%,100%{box-shadow:0 0 0 0 #ffc53d66}50%{box-shadow:0 0 0 8px #ffc53d00}}
+.nfc-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--color-primary-deep);color:#fff;padding:14px 22px;border-radius:var(--radius-md);box-shadow:0 20px 50px -20px #0f2e2b80;opacity:0;transition:opacity .3s,transform .3s;z-index:200;text-align:center}
+.nfc-toast.show{opacity:1;transform:translate(-50%,0)}
+
+.budget-field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--color-primary-deep);margin:10px 0}
+.budget-field input[type="number"]{font-family:inherit;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:var(--color-bg)}
+.budget-checkbox{flex-direction:row;align-items:center;gap:8px;font-weight:600}
+.budget-checkbox input{width:16px;height:16px}
+
+.stamp-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);text-align:center;transition:opacity .2s;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.stamp-card.uncollected{opacity:.45;filter:grayscale(1)}
+.stamp-icon{width:40px;height:40px;margin:0 auto 10px;color:var(--color-primary)}
+.stamp-icon svg{width:100%;height:100%}
+.stamp-card h4{margin:0 0 4px;font-size:14px}
+
+.discovery-stats{display:flex;gap:var(--space-6);flex-wrap:wrap;margin:18px 0 26px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5)}
+.heritage-share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.qb-art-4{background:var(--color-gold);color:var(--color-primary-deep)}
+
+/* ---- flexible heritage itinerary: selected stops / alternatives / transport / reviews ---- */
+.tag-cat{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:var(--radius-pill);background:#4F6D7A1f;color:var(--color-slate);margin-left:6px}
+.selected-stops-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.selected-stop-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);flex-wrap:wrap;margin-top:var(--block-vmargin);margin-bottom:var(--block-vmargin)}
+.selected-stop-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.alt-dest-card .card-foot{align-items:center}
+.demo-feedback-block{margin-top:18px;padding-top:18px;border-top:1px solid var(--color-border)}
+.star-input{display:inline-flex;gap:4px;font-size:26px;line-height:1}
+.star-input-star{color:var(--color-border);cursor:pointer;transition:color .1s;user-select:none}
+.star-input-star.active{color:var(--color-gold)}
+.star-input-star:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;border-radius:4px}
+.star-input-error{outline:2px solid #C0392B;outline-offset:4px;border-radius:6px}
+.demo-review-tag{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:var(--radius-pill);background:var(--color-gold);color:var(--color-primary-deep);margin-left:8px}
+.review-foot{display:flex;align-items:center;gap:12px;margin-top:6px}
+.demo-review-form{margin-top:14px}
+.transport-provider-card .card-body{display:flex;flex-direction:column;gap:4px}
+.transport-leg-table td a{font-weight:700}
+.budget-detail{margin-bottom:6px}
+.budget-detail summary{cursor:pointer;list-style:none}
+.budget-detail summary::-webkit-details-marker{display:none}
+.budget-detail summary:hover{opacity:.85}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
