@@ -39,14 +39,63 @@
 }
 
 /* Body copy — Be Vietnam Pro, .ttf, loaded locally from assets/fonts/Be_Vietnam_Pro/
-   Weights match the 5 in use across the site (400/500/600/700/800). If your actual
-   filenames differ from the standard Google-Fonts static names below, tell me the
-   exact names and I'll correct these src: paths. */
+   Full static family as supplied (9 weights x normal/italic, 18 files), plus its
+   SIL Open Font License (OFL.txt) bundled in the same folder per the license's
+   own redistribution terms. */
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
 @font-face{
   font-family: 'Be Vietnam Pro';
   src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 @font-face{
@@ -58,9 +107,23 @@
 }
 @font-face{
   font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
   src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
   font-display: swap;
 }
 @font-face{
@@ -72,9 +135,37 @@
 }
 @font-face{
   font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
   src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBold.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBoldItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/Be_Vietnam_Pro/BeVietnamPro-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
   font-display: swap;
 }
 

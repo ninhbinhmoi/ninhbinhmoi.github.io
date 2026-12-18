@@ -72,7 +72,7 @@ const ATTRACTIONS = [
     tags: ['nature', 'wildlife', 'quiet'], ticket: '20,000 ₫ / adult + boat', duration: '2 hours', verified: true,
   },
   {
-    id: 'phu-day', sub: 'namdinh', icon: 'temple', mx: 523, my: 278, photo: 'assets/photos/phu-day.jpg',
+    id: 'phu-day', sub: 'namdinh', icon: 'temple', mx: 523, my: 278,
     name: { vi: 'Quần thể di tích Phủ Dầy', en: 'Phủ Dầy Relic Complex', zh: '普娃遗迹群' },
     desc: {
       vi: 'Trung tâm thờ Mẫu Liễu Hạnh - một trong những trung tâm tín ngưỡng thờ Mẫu quan trọng nhất Việt Nam, với lễ hội lớn vào tháng 3 âm lịch.',
