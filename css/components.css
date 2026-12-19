@@ -49,14 +49,23 @@
 
 /* ---- photo hero (homepage) ---- */
 .hero-photo{background-size:cover!important;background-position:center!important;padding:0;min-height:min(640px,86vh);display:flex;align-items:flex-end}
-.hero-photo-inner{padding:var(--space-9) var(--space-5) var(--space-8);max-width:760px}
-.kicker-onphoto{color:var(--color-gold);font-size:15px;letter-spacing:2px}
-html[lang="en"] .kicker-onphoto{font-size:14px;letter-spacing:1.5px}
-html[lang="zh"] .kicker-onphoto{font-size:16px;letter-spacing:4px}
-.hero-h1{color:#fff;font-family:var(--font-display);font-weight:700;text-transform:none;font-size:clamp(30px,5.6vw,56px);line-height:1.2;letter-spacing:-.005em;max-width:640px}
+.hero-photo-inner{padding:var(--space-9) var(--space-5) var(--space-8);max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-6)}
+/* No width cap on the title column (by design): its width is whatever its content needs,
+   so it can differ per language. font-size is the original, shared value (unchanged from
+   the version before the hero rework) — not tuned per language. */
+.hero-text{min-width:0;flex:1 1 auto}
+.hero-h1{color:#fff;font-family:var(--font-display);font-weight:700;text-transform:none;font-size:clamp(30px,5.6vw,56px);line-height:1.2;letter-spacing:-.005em}
+/* The slogan is authored as two explicit lines (home.h1 wraps each in its own
+   .hero-h1-line span); nowrap keeps each authored line on exactly one row, however
+   wide that makes the box — the box is left free to grow (no max-width) instead. */
+.hero-h1-line{display:block;white-space:nowrap}
 .lead-onphoto{color:#EFE9D8;font-size:var(--text-lg)}
 .btn-secondary-onphoto{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:13px 22px;border-radius:var(--radius-pill);text-decoration:none;cursor:pointer;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65)}
 .btn-secondary-onphoto:hover{background:rgba(255,255,255,.12)}
+/* Mascot size is intentionally the same across languages (so it never differs by more
+   than the 5% ceiling) rather than tuned per language like the old per-language rule. */
+.hero-mascot{flex:none;align-self:flex-end;width:clamp(110px,15vw,210px);height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+@media (max-width:859px){.hero-mascot{display:none}}
 @media (max-width:639px){.hero-photo{min-height:520px}.hero-photo-inner{padding:var(--space-7) var(--space-4) var(--space-6)}}
 
 /* ---- quick booking ---- */

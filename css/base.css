@@ -8,7 +8,8 @@
    tokens and component classes rather than inventing new ones.
    ========================================================================= */
 
-/* Headings — iCiel UniSans, licensed .otf, loaded locally from assets/fonts/iciel-uni-sans/ */
+/* Headings — iCiel UniSans, licensed .otf, loaded locally from assets/fonts/iciel-uni-sans/
+   (kept loaded but no longer referenced by --font-display; see DFVN Gulax below). */
 @font-face{
   font-family: 'iCiel UniSans';
   src: url('../assets/fonts/iciel-uni-sans/iCiel UniSans Thin.otf') format('opentype');
@@ -35,6 +36,17 @@
   src: url('../assets/fonts/iciel-uni-sans/iCiel UniSans Heavy Italic.otf') format('opentype');
   font-weight: 900;
   font-style: italic;
+  font-display: swap;
+}
+
+/* Headings — DFVN Gulax, .otf, loaded locally from assets/fonts/dfvn-gulax/. This is the
+   brand's official header/display typeface (per the identity guideline), now used for
+   --font-display in place of iCiel UniSans. */
+@font-face{
+  font-family: 'DFVN Gulax';
+  src: url('../assets/fonts/dfvn-gulax/DFVN Gulax.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -197,17 +209,18 @@
   --color-muted:    #5B6B72; /* Secondary / caption text */
 
   /* --- Typography ---
-     Headings use iCiel UniSans (Thin 100 / Heavy 900, each with italic), a licensed
-     .otf loaded locally from assets/fonts/iciel-uni-sans/. It is a sans-serif display
-     face, so the fallback stack below is sans-serif too (not serif, unlike the old
-     Fraunces-based setup) — Be Vietnam Pro / system-ui keep headings legible and on-brand
-     for the instant before the local font finishes loading, or if a file is missing.
+     Headings use DFVN Gulax, the brand's official header typeface, a licensed .otf
+     loaded locally from assets/fonts/dfvn-gulax/. It is a sans-serif display face, so
+     the fallback stack below is sans-serif too — Be Vietnam Pro / system-ui keep
+     headings legible and on-brand for the instant before the local font finishes
+     loading, or if the file is missing.
      Body copy uses Be Vietnam Pro, loaded locally as .ttf from assets/fonts/Be_Vietnam_Pro/
-     (built for Vietnamese text). Lora (still via Google Fonts) stays reserved for the
-     .serif-accent italic pull-quotes only. */
+     (built for Vietnamese text). Lora/Georgia are not part of this site's approved font
+     set, so --font-serif now resolves to Be Vietnam Pro Italic instead (used only by
+     .serif-accent pull-quotes). */
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; /* UI, body copy, nav, menus */
-  --font-display: 'iCiel UniSans', 'Be Vietnam Pro', system-ui, sans-serif; /* Headings (H1–H3) */
-  --font-serif: 'Lora', Georgia, serif; /* Editorial accents only (italic pull-quotes) */
+  --font-display: 'DFVN Gulax', 'Be Vietnam Pro', system-ui, sans-serif; /* Headings (H1–H3) */
+  --font-serif: 'Be Vietnam Pro', system-ui, sans-serif; /* Editorial accents only (italic pull-quotes) */
 
   /* Type scale (desktop). Mobile scales down via clamp().
      Hierarchy per brief: H1 48–64px · H2 32–40px · H3 22–28px · body 16–18px · caption 12–14px. */
@@ -272,6 +285,9 @@ footer{border-top:1px solid var(--color-border);padding:var(--space-7) 0 0;color
 @media (max-width:959px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:639px){.footer-grid{grid-template-columns:1fr}}
 .footer-col h5{margin:0 0 10px;color:var(--color-primary-deep);font-size:13px;letter-spacing:.5px;text-transform:uppercase;font-weight:800}
+.footer-logo-row{display:flex;align-items:center;gap:14px}
+.footer-logo-row .emblem{width:52px;height:52px;flex:none;display:inline-flex}
+.footer-logo-row .wordmark{font-family:var(--font-display);font-weight:800;letter-spacing:.3px;font-size:24px;line-height:1.1;color:var(--color-primary-deep)}
 .footer-links{display:flex;flex-direction:column;gap:7px}
 .footer-links a{color:var(--color-muted);text-decoration:none;font-size:13px}
 .footer-links a:hover{color:var(--color-primary)}

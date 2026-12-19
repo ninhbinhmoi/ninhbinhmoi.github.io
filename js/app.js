@@ -26,7 +26,7 @@ function currentRoute(){
   return 'home';
 }
 
-function emblemSvg(){ return EMBLEM_SVG || ''; }
+function emblemSvg(){ return '<img src="assets/brand/ninh-binh-logo.png" alt="Ninh Bình" style="width:100%;height:100%;object-fit:contain">'; }
 
 function renderTopbar(){
   const route = currentRoute();
@@ -42,7 +42,7 @@ function renderTopbar(){
     <div class="topbar-inner">
       <a href="#home" class="brand">
         <span class="emblem">${emblemSvg()}</span>
-        <span class="wordmark">${CURRENT_LANG==='zh'?'宁平':CURRENT_LANG==='en'?'NINH BINH':'NINH BÌNH'}<small>${t('home.kicker')}</small></span>
+        <span class="wordmark">${CURRENT_LANG==='zh'?'宁平':CURRENT_LANG==='en'?'NINH BINH':'NINH BÌNH'}</span>
       </a>
       <nav class="navlinks" id="navlinks">${links}</nav>
       <div class="langswitch" id="langswitch">${langs}</div>
@@ -59,8 +59,10 @@ function renderFooter(){
   const social = ['facebook','youtube','instagram'].map(s=>`<a href="#" class="social-ico" aria-label="${s}" onclick="return false">${ICONS[s]||ICONS.compass}</a>`).join('');
   return `<footer><div class="shell footer-grid">
     <div class="footer-col footer-brand">
-      <span class="emblem" style="width:34px;height:34px;display:inline-flex">${emblemSvg()}</span>
-      <div class="wordmark" style="margin-top:10px">${CURRENT_LANG==='zh'?'宁平':CURRENT_LANG==='en'?'NINH BINH':'NINH BÌNH'}</div>
+      <div class="footer-logo-row">
+        <span class="emblem">${emblemSvg()}</span>
+        <span class="wordmark">${CURRENT_LANG==='zh'?'宁平':CURRENT_LANG==='en'?'NINH BINH':'NINH BÌNH'}</span>
+      </div>
       <p class="muted" style="margin-top:8px;max-width:260px">${t('footer.rights')}</p>
     </div>
     <div class="footer-col" style="transform:translateX(24px)">
@@ -112,13 +114,15 @@ function renderHome(){
   return `
   <section class="hero hero-photo" style="background-image:linear-gradient(180deg, rgba(28,62,82,.35), rgba(28,62,82,.82)), url('assets/photos/hero-tamcoc-boats.jpg')">
     <div class="shell hero-photo-inner">
-      <div class="kicker kicker-onphoto">${t('home.kicker')}</div>
-      <h1 class="hero-h1">${t('home.h1')}</h1>
-      <p class="lead lead-onphoto">${t('home.sub')}</p>
-      <div class="hero-ctas">
-        <a href="#experience" class="btn btn-primary">${icon('compass')} ${t('home.ctaExplore')}</a>
-        <a href="#work-invest" class="btn btn-secondary-onphoto">${icon('growth')} ${t('home.ctaInvest')}</a>
+      <div class="hero-text">
+        <h1 class="hero-h1">${t('home.h1')}</h1>
+        <p class="lead lead-onphoto">${t('home.sub')}</p>
+        <div class="hero-ctas">
+          <a href="#experience" class="btn btn-primary">${icon('compass')} ${t('home.ctaExplore')}</a>
+          <a href="#work-invest" class="btn btn-secondary-onphoto">${icon('growth')} ${t('home.ctaInvest')}</a>
+        </div>
       </div>
+      <img class="hero-mascot" src="assets/brand/goat-mascot.png" alt="">
     </div>
   </section>
 

@@ -2,6 +2,28 @@
    Depends on cards.js (vnd/infoRow/...) and pickers.js (bindDatePickers/openConfirmPopup/...).
    Loaded after those two, before app.js. */
 
+/* Phone: the country code is a separate <select> (see PHONE_COUNTRY_CODES), so the number
+   input itself only ever needs to hold digits - 7 to 11 of them covers real national numbers
+   without being so wide it accepts junk. Any non-digit typed into it is stripped immediately
+   (see bindBookingEvents), so this regex is really just a length/completeness check.
+   Email: only checked when filled in (the field isn't required); standard local@domain.tld shape. */
+const BOOKING_PHONE_RE = /^\d{7,11}$/;
+const BOOKING_EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+const PHONE_COUNTRY_CODES = [
+  { code: '+84', flag: '🇻🇳' }, // Việt Nam (default)
+  { code: '+1',  flag: '🇺🇸' },
+  { code: '+44', flag: '🇬🇧' },
+  { code: '+33', flag: '🇫🇷' },
+  { code: '+49', flag: '🇩🇪' },
+  { code: '+82', flag: '🇰🇷' },
+  { code: '+81', flag: '🇯🇵' },
+  { code: '+86', flag: '🇨🇳' },
+  { code: '+65', flag: '🇸🇬' },
+  { code: '+66', flag: '🇹🇭' },
+  { code: '+61', flag: '🇦🇺' },
+];
+
 /* ---------------- BOOKING PAGES (table / stay / ticket) ---------------- */
 function renderBookingPage(kind, presetId){
   const titleKey = kind==='table' ? 'formTitleTable' : kind==='stay' ? 'formTitleStay' : 'formTitleTicket';
@@ -41,7 +63,7 @@ function renderBookingPage(kind, presetId){
 
   return `
   <section class="section"><div class="shell">
-    <a href="${backHref}" class="back-link">${t('book.backLink')}</a>
+    <a href="${backHref}" class="back-link-dark">${t('book.backLink')}</a>
     <h1 style="font-size:30px;margin-top:8px">${t('exp.'+titleKey)}</h1>
     <p class="note illustrative">${t('book.demoNotice')}</p>
 
@@ -50,8 +72,17 @@ function renderBookingPage(kind, presetId){
         ${selectorHtml}
         ${extraFieldsHtml}
         <label>${t('book.nameLabel')}<input type="text" id="bk-name" required></label>
-        <label>${t('book.phoneLabel')}<input type="tel" id="bk-phone" required></label>
-        <label>${t('book.emailLabel')}<input type="email" id="bk-email"></label>
+        <label>${t('book.phoneLabel')}
+          <div class="phone-field">
+            <select id="bk-phone-cc" aria-label="${t('book.phoneCountryCode')}">${PHONE_COUNTRY_CODES.map(c=>`<option value="${c.code}" ${c.code==='+84'?'selected':''}>${c.flag} ${c.code}</option>`).join('')}</select>
+            <input type="tel" id="bk-phone" inputmode="numeric" autocomplete="tel-national" required>
+          </div>
+          <span class="form-error" id="bk-phone-error" style="display:none"></span>
+        </label>
+        <label>${t('book.emailLabel')}
+          <input type="email" id="bk-email">
+          <span class="form-error" id="bk-email-error" style="display:none"></span>
+        </label>
         <div class="booking-total" id="bk-total-row" style="display:none">
           <span>${t('book.estimatedTotalLabel')}</span><strong id="bk-total-value">0 ₫</strong>
         </div>
@@ -166,6 +197,38 @@ function bindBookingEvents(kind){
   if(roomSel) roomSel.addEventListener('change', computeTotal);
   computeTotal();
 
+  // Live phone validation: the select already pins down the country code, so this field
+  // should only ever hold digits. Any other character is stripped the instant it's typed,
+  // with an immediate, visible reason why - rather than silently discarding it.
+  const phoneEl = document.getElementById('bk-phone'), phoneErrEl = document.getElementById('bk-phone-error');
+  if(phoneEl && phoneErrEl){
+    phoneEl.addEventListener('input', ()=>{
+      const raw = phoneEl.value, cleaned = raw.replace(/\D/g,'');
+      if(raw !== cleaned){
+        phoneEl.value = cleaned;
+        phoneErrEl.textContent = t('book.phoneInvalidChar');
+        phoneErrEl.style.display = '';
+      } else if(cleaned && !BOOKING_PHONE_RE.test(cleaned)){
+        phoneErrEl.textContent = t('book.phoneInvalidLength');
+        phoneErrEl.style.display = '';
+      } else {
+        phoneErrEl.style.display = 'none';
+      }
+    });
+  }
+  const emailEl2 = document.getElementById('bk-email'), emailErrEl = document.getElementById('bk-email-error');
+  if(emailEl2 && emailErrEl){
+    emailEl2.addEventListener('input', ()=>{
+      const v = emailEl2.value.trim();
+      if(v && !BOOKING_EMAIL_RE.test(v)){
+        emailErrEl.textContent = t('book.emailInvalidError');
+        emailErrEl.style.display = '';
+      } else {
+        emailErrEl.style.display = 'none';
+      }
+    });
+  }
+
   const form = document.getElementById('booking-form');
   form.addEventListener('submit', (e)=>{
     e.preventDefault();
@@ -180,8 +243,22 @@ function bindBookingEvents(kind){
       if(!el) return;
       if(el.classList.contains('time-field')){ if(!/^\d{2}:\d{2}$/.test(el.value)) ok=false; }
       else if(el.classList.contains('date-field')){ if(!el.dataset.iso) ok=false; }
+      else if(id==='bk-phone'){
+        const phoneOk = BOOKING_PHONE_RE.test(el.value.trim());
+        if(!phoneOk) ok=false;
+        const phoneErrEl = document.getElementById('bk-phone-error');
+        if(phoneErrEl){
+          phoneErrEl.textContent = t(el.value.trim() ? 'book.phoneInvalidLength' : 'book.requiredError');
+          phoneErrEl.style.display = phoneOk ? 'none' : '';
+        }
+      }
       else if(!el.value) ok=false;
     });
+    const emailEl = document.getElementById('bk-email');
+    const emailOk = !emailEl || !emailEl.value || BOOKING_EMAIL_RE.test(emailEl.value.trim());
+    if(!emailOk) ok = false;
+    const emailErrEl = document.getElementById('bk-email-error');
+    if(emailErrEl){ emailErrEl.textContent = t('book.emailInvalidError'); emailErrEl.style.display = emailOk ? 'none' : ''; }
     const totalTicketQty = kind==='ticket' ? ticketQtyRows().reduce((s,row)=>s+(parseInt(row.querySelector('.qty-val').textContent,10)||0),0) : null;
     if(kind==='ticket' && !totalTicketQty) ok = false;
     const err = document.getElementById('bk-error');
@@ -190,7 +267,8 @@ function bindBookingEvents(kind){
 
     const itemLabel = itemSel.options[itemSel.selectedIndex].text;
     const name = document.getElementById('bk-name').value;
-    const phone = document.getElementById('bk-phone').value;
+    const phoneCc = document.getElementById('bk-phone-cc').value;
+    const phone = `${phoneCc} ${document.getElementById('bk-phone').value}`;
     const email = document.getElementById('bk-email').value;
     const lines = [infoRow(t(kind==='table'?'book.selectRestaurant':kind==='stay'?'book.selectStay':'book.selectAttraction'), itemLabel)];
     if(kind==='table'){

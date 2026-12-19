@@ -255,7 +255,8 @@ const JOBS = [
 // attraction/restaurant/stay was not available — see the "illustrative" note shown
 // next to any entry built on estimated/demo data.
 const PHOTO_CREDITS = [
-  { file: 'live-health.jpg', title: 'Vinmec-IMG 0074-08032012 (Vinmec International Hospital, Hanoi - illustrative)', author: 'Newone', license: 'CC BY-SA 3.0', source: 'Wikimedia Commons' },
+  { file: 'live-health.jpg', title: 'Bệnh viện Đa khoa tỉnh Ninh Bình', author: null, license: 'Ảnh do dự án cung cấp', source: null },
+  { file: 'phu-day.jpg', title: 'Quần thể di tích Phủ Dầy, Nam Định', author: null, license: 'Ảnh do dự án cung cấp', source: null },
   { file: 'trang-an.jpg', title: 'Vietnam, Ninh Binh, Limestone mountains, panoramic view from above', license: 'CC BY 4.0', source: 'Wikimedia Commons' },
   { file: 'tam-coc.jpg', title: 'Vietnam, Ninh Binh, Limestone peaks', author: 'Vyacheslav Argenberg', license: 'CC BY 4.0', source: 'Wikimedia Commons' },
   { file: 'hang-mua.jpg', title: 'View of Ninh Binh atop limestone rocks near Mua Cave', author: 'ElonggnolE', license: 'CC BY-SA 4.0', source: 'Wikimedia Commons' },

@@ -595,7 +595,7 @@ function buildHeritageCanvas(){
   ctx.fillStyle = '#6B6B62'; ctx.font='500 20px "Be Vietnam Pro", sans-serif';
   wrapCanvasText(ctx, t('heritage.completedCountLabel'), 680, 478, 320, 24);
 
-  ctx.fillStyle = '#4F6D7A'; ctx.font='italic 600 26px "Lora", serif';
+  ctx.fillStyle = '#4F6D7A'; ctx.font='italic 600 26px "Be Vietnam Pro", sans-serif';
   wrapCanvasText(ctx, t('heritage.bannerTag'), 60, 740, 960, 34);
 
   ctx.fillStyle = '#9db8b0'; ctx.font='500 18px "Be Vietnam Pro", sans-serif';
